@@ -1,0 +1,484 @@
+<title>Đề ôn Sinh học 12</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Bài kiểm tra trắc nghiệm Sinh học lớp 12 gồm 4 mã đề đảo thứ tự câu. Học sinh chọn đáp án, bấm nộp bài và xem điểm, đáp án đúng ngay trên trang. Nội dung: đột biến gene, đột biến nhiễm sắc thể, mã di truyền, quy luật Mendel và Morgan, công nghệ DNA tái tổ hợp. Còn gọi là đề thi thử, đề ôn tập Sinh 12.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700&family=IBM+Plex+Mono:wght@500&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: một cột đề thi bên trái, bảng theo dõi bài làm dính bên phải; trên điện thoại bảng này thành thanh dính phía trên.
+   Chi tiết riêng: chữ cái đáp án được khoanh bằng mực bút bi xanh, như khi làm bài trên giấy. */
+:root{
+  --bg:#F2F5F3; --surface:#FFFFFF; --ink:#15221D; --muted:#5B6B64; --line:#D5DDD8;
+  --pen:#2447B8; --pen-soft:#E6ECFB;
+  --ok:#1E7B4F; --ok-soft:#E1F2E8; --bad:#B3261E; --bad-soft:#FBE7E5;
+  --f-head:'Be Vietnam Pro',system-ui,sans-serif; --f-body:'Source Sans 3',system-ui,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1613; --surface:#18221E; --ink:#E7EFEB; --muted:#9AAAA2; --line:#2B3833;
+  --pen:#92AAFF; --pen-soft:#1E2A52; --ok:#5CCB93; --ok-soft:#14322A; --bad:#FF8A80; --bad-soft:#3A1E1C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1613; --surface:#18221E; --ink:#E7EFEB; --muted:#9AAAA2; --line:#2B3833;
+  --pen:#92AAFF; --pen-soft:#1E2A52; --ok:#5CCB93; --ok-soft:#14322A; --bad:#FF8A80; --bad-soft:#3A1E1C; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.wrap{max-width:1060px;margin:0 auto}
+header.top{padding:24px 0 8px}
+h1{font:700 26px/1.2 var(--f-head);margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:6px 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.tab{font:500 14px var(--f-mono);letter-spacing:.02em;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.tab[aria-selected="true"]{border-color:var(--pen);box-shadow:inset 0 0 0 1px var(--pen);color:var(--pen)}
+.tab .st{font:600 12px var(--f-body);color:var(--muted)}
+.tab[aria-selected="true"] .st{color:var(--pen)}
+button:focus-visible,.cell:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start}
+.panel{position:sticky;top:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.pbar{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.clock{font:500 22px var(--f-mono);font-variant-numeric:tabular-nums}
+.prog-t{font-size:14px;color:var(--muted)}
+.meter{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--pen);transition:width .2s}
+.btn{font:600 15px var(--f-body);border-radius:8px;padding:10px 16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--pen);border-color:var(--pen);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0F1613}}
+:root[data-theme="dark"] .btn.primary{color:#0F1613}
+.btn[disabled]{opacity:.55;cursor:default}
+.confirm{border:1px solid var(--pen);background:var(--pen-soft);border-radius:8px;padding:12px;font-size:15px}
+.confirm .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.palhead{font:600 12px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px}
+.cell{font:500 13px var(--f-mono);height:34px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0;font-variant-numeric:tabular-nums}
+.cell.done{border-color:var(--pen);background:var(--pen-soft);color:var(--pen)}
+.cell.part{border-color:var(--pen);border-style:dashed;color:var(--pen)}
+.cell.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.cell.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.cell.skip{border-color:var(--bad);border-style:dashed;color:var(--bad)}
+.tog{display:none}
+
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 22px 10px}
+.sec{font:700 13px var(--f-head);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:20px 0 4px;margin:0}
+.sec small{display:block;font:400 15px var(--f-body);letter-spacing:0;text-transform:none;margin-top:4px;color:var(--muted)}
+.q{padding:18px 0;border-top:1px solid var(--line);scroll-margin-top:90px}
+.sec + .q{border-top:0}
+.q-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.q-num{font:700 15px var(--f-head);color:var(--pen)}
+.flag{font:600 12px var(--f-body);padding:2px 10px;border-radius:999px}
+.flag.ok{background:var(--ok-soft);color:var(--ok)} .flag.bad{background:var(--bad-soft);color:var(--bad)}
+.q-text{max-width:70ch}
+.opts{display:grid;gap:2px;margin-top:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:7px 10px;border-radius:10px;cursor:pointer;position:relative;min-width:0}
+.opt:hover{background:var(--bg)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt:has(input:focus-visible){outline:2px solid var(--pen);outline-offset:1px}
+.ltr{flex:none;width:28px;height:28px;display:grid;place-items:center;font:600 14px var(--f-head);border:1.5px solid transparent;color:var(--muted);border-radius:50%}
+.otx{padding-top:2px;min-width:0;overflow-wrap:anywhere}
+.opt:has(input:checked){background:var(--pen-soft)}
+.opt:has(input:checked) .ltr{border-color:var(--pen);color:var(--pen);border-radius:52% 48% 50% 50% / 55% 50% 50% 45%;transform:rotate(-6deg)}
+.sheet.locked .opt{cursor:default}
+.sheet.locked .opt:hover{background:transparent}
+.opt.key{background:var(--ok-soft)!important}
+.opt.key .ltr{border-color:var(--ok)!important;color:var(--ok)!important;transform:none!important;border-radius:50%!important}
+.opt.miss{background:var(--bad-soft)!important}
+.opt.miss .ltr{border-color:var(--bad)!important;color:var(--bad)!important;transform:none!important;border-radius:50%!important}
+.tag{font:600 12px var(--f-body);margin-left:8px;white-space:nowrap}
+.key .tag{color:var(--ok)} .miss .tag{color:var(--bad)}
+
+.fig{margin:12px 0 2px}
+.fig img{display:block;max-width:100%;width:340px;height:auto;border:1px solid var(--line);border-radius:8px}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.fig svg{max-width:100%;height:auto;display:block}
+.scroll{overflow-x:auto;max-width:100%;margin-top:12px}
+table.t{border-collapse:collapse;font-size:15px;min-width:520px;width:100%}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 10px;text-align:center;vertical-align:middle}
+table.t th{background:var(--bg);font-weight:600}
+table.t td:first-child,table.t th:first-child{text-align:left}
+table.codon{font-size:13px;min-width:460px;font-variant-numeric:tabular-nums}
+table.codon td{padding:3px 6px;text-align:left} table.codon td b{font:500 12.5px var(--f-mono);margin-right:6px}
+table.codon .stop{color:var(--bad);font-weight:600}
+table.codon th.f{width:34px;text-align:center}
+
+.tf-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.tf-row:first-of-type{border-top:0}
+.tf-q{min-width:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg label{padding:6px 14px;font:600 14px var(--f-body);cursor:pointer;position:relative;background:var(--surface);color:var(--muted)}
+.seg label+label{border-left:1px solid var(--line)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--pen);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg label:has(input:checked){color:#0F1613}}
+:root[data-theme="dark"] .seg label:has(input:checked){color:#0F1613}
+.seg label:has(input:focus-visible){outline:2px solid var(--pen);outline-offset:-2px}
+.sheet.locked .seg label{cursor:default}
+.tf-row.ok{background:var(--ok-soft)} .tf-row.bad{background:var(--bad-soft)}
+.tf-row.ok,.tf-row.bad{padding-left:8px;padding-right:8px;border-radius:8px}
+.why{grid-column:1/-1;font-size:14px;color:var(--muted)} .why b{color:var(--ink)}
+
+.result{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:20px 22px;margin-bottom:16px}
+.score{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:flex-end}
+.big{font:700 52px/1 var(--f-head);font-variant-numeric:tabular-nums}
+.big small{font-size:20px;color:var(--muted);font-weight:500}
+.break{display:flex;flex-direction:column;gap:2px;color:var(--muted)}
+.break b{color:var(--ink)}
+.res-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.note{font-size:13px;color:var(--muted);margin:12px 0 0}
+details.key-list{margin-top:14px;font-size:14px}
+details.key-list summary{cursor:pointer;font-weight:600}
+.keys{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-family:var(--f-mono);font-size:13px}
+.hide-ok .q.ok-q{display:none}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .panel{order:-1;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;border-radius:0 0 12px 12px;padding:10px 12px;gap:8px;margin:0 -4px}
+  .tog{display:inline-block}
+  .pal{display:none;max-height:42vh;overflow:auto}
+  .panel.open .pal{display:block}
+  .sheet{padding:2px 14px 8px}
+  .q{scroll-margin-top:120px}
+  .big{font-size:44px}
+  .tf-row{grid-template-columns:1fr}
+  .panel .btn{padding:8px 12px}
+  .pbar .clock{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1>Đề ôn Sinh học 12</h1>
+    <p class="sub">Di truyền học: đột biến, nhiễm sắc thể, mã di truyền, công nghệ gene. 4 mã đề, cùng câu hỏi, khác thứ tự.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+  </header>
+  <div class="layout">
+    <main id="paper" aria-live="polite"></main>
+    <aside class="panel" id="panel" aria-label="Bài làm"></aside>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var L=['A','B','C','D'], MCQ_PT=0.25, TF_PTS=[0,0.1,0.25,0.5,1];
+
+/* ---------- Dữ liệu: Phần I (giữ số câu gốc trong n) ---------- */
+var P1=[
+{n:7,t:'Một loài có bộ NST 2n = 24. Bộ NST của cơ thể bị đột biến thể ba nhiễm có bao nhiêu NST?',o:['27.','25.','36.','23.'],a:1},
+{n:8,t:'Trường hợp nào sau đây tạo ra gene đột biến?',o:['Sai sót trong phiên mã làm thay đổi một nucleotide trên mRNA.','Sai sót trong dịch mã làm thay đổi một amino acid trên chuỗi polypeptide.','Sai sót trong tái bản DNA làm thay đổi 1 cặp nucleotide ở trình tự tâm động của NST.','Sai sót trong tái bản DNA làm thay đổi 1 cặp nucleotide trong vùng mã hoá của gene.'],a:3},
+{n:9,t:'Đột biến mất đoạn, lặp đoạn, chuyển đoạn là các đột biến làm thay đổi',o:['số lượng nhiễm sắc thể.','số lượng gene.','cấu trúc của nhiễm sắc thể.','cấu trúc của gene.'],a:2},
+{n:10,t:'Di truyền học người là ngành khoa học nghiên cứu về',o:['sự di truyền và biến dị ở người.','các dạng đột biến ở người.','trình tự hệ gene ở người.','kiểu gene và kiểu hình ở người.'],a:0},
+{n:11,t:'Sử dụng liệu pháp gene có thể điều trị được',o:['hội chứng Down.','hội chứng siêu nữ.','bệnh hồng cầu hình liềm.','ung thư máu do mất đoạn NST số 21.'],a:2},
+{n:12,t:'Dưới đây là sơ đồ mô tả quá trình truyền đạt thông tin di truyền từ DNA đến protein. Tên gọi của quá trình (1) là:',fig:'proc',o:['tái bản DNA','dịch mã, phiên mã.','phiên mã, dịch mã, tái bản DNA.','tái bản DNA, dịch mã.'],a:0},
+{n:13,t:'Mã di truyền có tính đặc hiệu, tức là',o:['tất cả các loài đều dùng chung một bộ mã di truyền.','mã mở đầu là AUG, mã kết thúc là UAA, UAG, UGA.','nhiều bộ ba cùng xác định một amino acid.','một bộ ba mã hoá chỉ mã hoá cho một loại amino acid.'],a:3},
+{n:14,t:'Nội dung chính của sự điều hòa hoạt động gene là',o:['điều hòa quá trình dịch mã.','điều hòa lượng sản phẩm của gene.','điều hòa quá trình phiên mã.','điều hoà hoạt động nhân đôi DNA.'],a:1},
+{n:15,t:'Vị trí của gene trên NST được gọi là',o:['tâm động.','locus.','allele.','đầu mút.'],a:1},
+{n:16,t:'Ở người bình thường, nam giới có cặp NST giới tính được kí hiệu là',o:['XY.','XX.','YY.','XYY.'],a:0},
+{n:17,t:'Mã di truyền có tính đặc hiệu, tức là',o:['tất cả các loài đều dùng chung một bộ mã di truyền.','mã mở đầu là AUG, mã kết thúc là UAA, UAG, UGA.','nhiều bộ ba cùng xác định một amino acid.','một bộ ba mã hoá chỉ mã hoá cho một loại amino acid.'],a:3},
+{n:18,t:'Nội dung chính của sự điều hòa hoạt động gene là',o:['điều hòa quá trình dịch mã.','điều hòa lượng sản phẩm của gene.','điều hòa quá trình phiên mã.','điều hoà hoạt động nhân đôi DNA.'],a:1},
+{n:19,t:'Nucleic acid nào mang vật liệu di truyền mã hóa cho protein?',o:['rRNA','mARN','ATP','tARN'],a:1},
+{n:20,t:'Sơ đồ sau minh họa cho các dạng đột biến cấu trúc NST nào?<br>(1) ABCD*EFGH → ABGFE*DCH &nbsp;&nbsp;&nbsp; (2) ABCD*EFGH → AD*EFGBCH',o:['(1) đảo đoạn chứa tâm động; (2) chuyển đoạn trong một NST.','(1) chuyển đoạn chứa tâm động; (2) đảo đoạn chứa tâm động.','(1) chuyển đoạn không chứa tâm động; (2) chuyển đoạn trong một NST.','(1) đảo đoạn chứa tâm động; (2) đảo đoạn không chứa tâm động.'],a:0},
+{n:21,t:'Nucleic acid nào mang vật liệu di truyền mã hóa cho protein?',o:['rRNA','mARN','ATP','tARN'],a:1},
+{n:22,t:'Cho các thành tựu sau:<br>(1) Tạo giống dâu tằm tứ bội.<br>(2) Tạo giống dưa hấu đa bội.<br>(3) Tạo ra giống lúa “gạo vàng” có khả năng tổng hợp β-caroten (tiền chất tạo vitamin A) trong hạt.<br>(4) Tạo giống cà chua có gene làm chín quả bị bất hoạt.<br>Các thành tựu được tạo ra bằng phương pháp gây đột biến là:',o:['(3) và (4)','(1) và (2)','(1) và (3)','(2) và (4)'],a:1},
+{n:23,t:'Công nghệ DNA tái tổ hợp',o:['gồm công nghệ DNA tái tổ hợp và công nghệ tạo sinh vật biến đổi gene.','quy trình kĩ thuật sử dụng công nghệ DNA tái tổ hợp để thay đổi kiểu gene và kiểu hình của sinh vật.','quy trình kĩ thuật tạo ra phân tử DNA từ hai nguồn khác nhau rồi chuyển vào tế bào nhận.','tạo ra đoạn DNA có khả năng làm vector có khả năng tái bản cũng như đảm bảo cho gene biểu hiện.'],a:2},
+{n:24,t:'Mục đích chính của việc tách chiết DNA/RNA',o:['Tinh lọc protein chứa trong mẫu','Tinh lọc DNA/RNA từ một mẫu','Tinh lọc amino acid từ một mẫu','Tinh lọc enzyme từ một mẫu'],a:1},
+{n:25,t:'Di truyền học người là ngành khoa học nghiên cứu về',o:['sự di truyền và biến dị ở người.','các dạng đột biến ở người.','trình tự hệ gene ở người.','kiểu gene và kiểu hình ở người.'],a:0},
+{n:26,t:'Sử dụng liệu pháp gene có thể điều trị được',o:['hội chứng Down.','hội chứng siêu nữ.','bệnh hồng cầu hình liềm.','ung thư máu do mất đoạn NST số 21.'],a:2},
+{n:27,t:'Thứ tự nào sau đây thể hiện từ đơn giản đến phức tạp trong cấu trúc siêu hiển vi của NST?',o:['Nucleosome – Sợi nhiễm sắc – Sợi cơ bản – NST','Nucleosome – Sợi nhiễm sắc – NST – Sợi cơ bản','Nucleosome – Sợi cơ bản – Sợi nhiễm sắc – NST','NST – Sợi nhiễm sắc – Sợi cơ bản – Nucleosome'],a:2},
+{n:28,t:'Bộ ba nào trên mRNA có vai trò quy định tín hiệu kết thúc quá trình dịch mã?',o:['GAU; AAU; AGU.','UAG; UAA; AGU.','GAU; AAU; AUG.','UAG; UAA; UGA.'],a:3},
+{n:29,t:'Dựa vào bảng mã di truyền sau, hãy xác định chuỗi polypeptide được tổng hợp từ trình tự mRNA: 5\'AUG GCU AAA UAG CGA 3\'?',fig:'codon',o:['Met-Ala-Lys.','Met-Ala-Lys-Tyr-Arg.','Met-Arg-Asn.','Met-Arg-Asn-Cys-Arg.'],a:0},
+{n:30,t:'Khi sinh vật mang gene đột biến biểu hiện kiểu hình khác thường được gọi là gì?',o:['Đột biến gene.','Đột biến điểm.','Thể đột biến.','Đột biến NST.'],a:2},
+{n:31,t:'Đơn vị cấu trúc của NST là gì?',o:['Nucleotide.','Amino acid.','Protein histone.','Nucleosome.'],a:3},
+{n:32,t:'Quan sát hình bên dưới, cho biết giai đoạn e có mức độ cuộn xoắn là bao nhiêu?',fig:'chrom',o:['1400 nm.','10 nm.','30 nm.','700 nm.'],a:3},
+{n:33,t:'Để kiểm chứng giả thuyết đặt ra, Mendel đã sử dụng phép lai nào?',o:['Lai thuận nghịch.','Lai phân tích.','Tự thụ phấn.','Lai khác dòng.'],a:1},
+{n:34,t:'Nhà khoa học T.H. Morgan nghiên cứu đối tượng nào dưới đây để phát hiện ra hiện tượng di truyền liên kết với giới tính?',o:['Ruồi giấm.','Đậu Hà Lan.','Lúa.','Cây hoa phấn.'],a:0},
+{n:35,t:'Trong thí nghiệm của Morgan để phát hiện ra quy luật di truyền hoán vị gene, ông đã sử dụng con ruồi nào sau đây để lai phân tích?',o:['♀F₁.','♂F₁.','♂F₂.','♀F₂.'],a:0},
+{n:36,t:'Nội dung nào sau đây là cơ sở khoa học của hiện tượng hoán vị gene?',o:['Sự phân li độc lập và tổ hợp ngẫu nhiên các NST trong giảm phân.','Hiện tượng trao đổi chéo giữa 2 chromatid khác nguồn trong cặp NST kép tương đồng ở kì đầu I.','Sự phân li độc lập và tổ hợp ngẫu nhiên các NST trong nguyên phân.','Hiện tượng trao đổi chéo giữa 2 chromatid cùng nguồn trong cặp NST kép tương đồng ở kì đầu II.'],a:1},
+{n:37,t:'Thể đột biến nào sau đây có thể được hình thành do sự không phân li của tất cả các NST trong lần nguyên phân đầu tiên của hợp tử lưỡng bội?',o:['Thể một.','Thể tam bội.','Thể tứ bội.','Thể ba.'],a:2},
+{n:38,t:'Một lĩnh vực của di truyền học người, chuyên nghiên cứu, tìm hiểu về cơ chế phát sinh và di truyền của các bệnh, từ đó đề xuất các biện pháp phòng tránh và chữa trị các bệnh di truyền gọi là gì?',o:['Di truyền Y học.','Liệu pháp gene.','Phân tích DNA.','Chọc dò dịch ối.'],a:0},
+{n:39,t:'Đặc điểm nào sau đây thể hiện quy luật di truyền của gene ngoài nhân?',o:['Mẹ di truyền tính trạng cho con trai.','Bố di truyền tính trạng cho con gái.','Tính trạng biểu hiện chủ yếu ở nam giới.','Tính trạng di truyền theo dòng mẹ.'],a:3},
+{n:40,t:'Hoạt động nào sau đây là chức năng của tâm động?',o:['Xúc tác cho nhân đôi NST','Tạo ra tính đặc trưng của NST','Ổn định chức năng di truyền của NST','Giúp các NST trượt trên thoi vô sắc về cực tế bào trong quá trình phân bào'],a:3},
+{n:41,t:'Hiện tượng di truyền thẳng liên quan đến trường hợp nào sau đây?',o:['gene trên NST Y.','gene lặn trên NST X.','gene lặn trên NST thường.','gene trội trên NST thường.'],a:0},
+{n:42,t:'Thể đột biến nào sau đây có bộ NST 2n − 1?',o:['Thể một.','Thể tứ bội.','Thể tam bội.','Thể ba.'],a:0},
+{n:43,t:'Dạng đột biến nào sau đây làm thay đổi nhóm gene liên kết?',o:['Lệch bội','Tự đa bội','Dị đa bội','Chuyển đoạn'],a:3},
+{n:44,t:'Đột biến mất đoạn, lặp đoạn, chuyển đoạn là các đột biến làm thay đổi',o:['số lượng nhiễm sắc thể.','số lượng gene.','cấu trúc của nhiễm sắc thể.','cấu trúc của gene.'],a:2}
+];
+
+/* ---------- Phần II: đúng / sai (T = đúng, F = sai) ---------- */
+var P2=[
+{n:1,t:'Cho bảng thông tin dưới đây:',fig:'rice',s:[
+ {t:'Giống lúa OM6976 mang cả đặc điểm tốt và xấu của giống lúa bố mẹ.',a:'F',w:'OM6976 có năng suất cao, chất lượng gạo tốt, chống chịu sâu bệnh tốt, sinh trưởng ngắn và thích nghi tốt. Cả 5 đặc điểm đều tốt.'},
+ {t:'Lựa chọn giống IR58025A sẽ cho ra sản lượng gạo cao nhất.',a:'F',w:'OM6976 cũng có năng suất cao như IR58025A, lại chống chịu sâu bệnh tốt hơn nên không thể khẳng định IR58025A cho sản lượng cao nhất.'},
+ {t:'Giống lúa OM6976 được tạo ra nhờ phương pháp lai hữu tính.',a:'T',w:'Giống con được tạo từ phép lai giữa cây mẹ OM2517 và cây bố IR58025A.'},
+ {t:'Giống bố mẹ đã truyền trực tiếp các tính trạng tốt cho con lai.',a:'F',w:'Bố mẹ truyền cho con các allele của gene, không truyền trực tiếp tính trạng.'}]},
+{n:2,t:'Trong các nhận định sau đây về đột biến gene, nhận định nào đúng, nhận định nào sai?',s:[
+ {t:'Đột biến gene chỉ có thể phát sinh trong quá trình tái bản DNA.',a:'F',w:'Đột biến gene còn phát sinh do tác nhân vật lí, hoá học, sinh học, không chỉ do sai sót khi tái bản.'},
+ {t:'Các đột biến điểm luôn làm thay đổi thành phần các nucleotide của gene đột biến so với gene ban đầu.',a:'T',w:'Thay thế, thêm hay mất một cặp nucleotide đều làm đổi thành phần nucleotide của gene.'},
+ {t:'Đột biến thêm, mất một cặp nucleotide có thể không làm thay đổi cấu trúc chuỗi polypeptide do gene đột biến quy định so với gene ban đầu.',a:'T',w:'Nếu xảy ra ở vùng không mã hoá amino acid (ví dụ intron) thì chuỗi polypeptide không đổi.'},
+ {t:'Các đột biến gene gây chết cho sinh vật sẽ không được di truyền cho đời sau.',a:'F',w:'Đột biến lặn gây chết vẫn tồn tại ở thể dị hợp và được truyền cho đời sau.'}]},
+{n:3,t:'Khi cho cây đậu Hà Lan có hoa màu đỏ (P) tự thụ phấn, F₁ thu được 75 cây hoa đỏ : 24 cây hoa trắng. Biết rằng tính trạng màu hoa do một gene quy định. Mỗi phát biểu dưới đây là đúng hay sai?',s:[
+ {t:'Tỉ lệ kiểu hình ở F₁ gần bằng tỉ lệ 3 : 1.',a:'T',w:'75 : 24 ≈ 3,1 : 1.'},
+ {t:'Tính trạng hoa đỏ là tính trạng trội.',a:'T',w:'P hoa đỏ tự thụ phấn cho đời con xuất hiện hoa trắng nên hoa đỏ là trội.'},
+ {t:'Cây P có kiểu gene dị hợp về gene quy định màu hoa.',a:'T',w:'F₁ phân li 3 : 1 nên P có kiểu gene Aa.'},
+ {t:'Trong số 75 cây hoa đỏ, có khoảng 50 cây có kiểu gene đồng hợp về gene quy định màu hoa.',a:'F',w:'Cây hoa đỏ F₁ gồm 1 AA : 2 Aa. Đồng hợp chỉ chiếm khoảng 1/3, tức khoảng 25 cây; khoảng 50 cây là dị hợp.'}]}
+];
+
+var VERS=[
+ {code:101,seed:1011,p2:[0,1,2]},
+ {code:102,seed:2022,p2:[1,2,0]},
+ {code:103,seed:3033,p2:[2,0,1]},
+ {code:104,seed:4044,p2:[1,0,2]}
+];
+
+/* ---------- Tiện ích ---------- */
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,seed){var r=rng(seed),a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function mk(h){var t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild}
+function fmt(n){return n.toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function clock(s){var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x}
+
+VERS.forEach(function(v){
+  v.p1=shuffle(P1,v.seed);
+  v.p2o=v.p2.map(function(i){return P2[i]});
+});
+
+/* ---------- Hình minh hoạ ---------- */
+var AA={F:'Phe',L:'Leu',S:'Ser',Y:'Tyr','*':'Dừng',C:'Cys',W:'Trp',P:'Pro',H:'His',Q:'Gln',R:'Arg',I:'Ile',M:'Met',T:'Thr',N:'Asn',K:'Lys',V:'Val',A:'Ala',D:'Asp',E:'Glu',G:'Gly'};
+function codonTable(){
+  var bases='UCAG', code='FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG';
+  var h='<div class="scroll"><table class="t codon"><thead><tr><th class="f" rowspan="2">Chữ 1</th><th colspan="4">Chữ cái thứ hai</th><th class="f" rowspan="2">Chữ 3</th></tr><tr>';
+  for(var s=0;s<4;s++)h+='<th>'+bases[s]+'</th>';
+  h+='</tr></thead><tbody>';
+  for(var f=0;f<4;f++)for(var t=0;t<4;t++){
+    h+='<tr>';
+    if(t===0)h+='<th class="f" rowspan="4">'+bases[f]+'</th>';
+    for(var s2=0;s2<4;s2++){
+      var idx=f*16+s2*4+t, aa=code[idx], cod=bases[f]+bases[s2]+bases[t];
+      h+='<td><b>'+cod+'</b><span class="'+(aa==='*'?'stop':'')+'">'+AA[aa]+'</span></td>';
+    }
+    h+='<th class="f">'+bases[t]+'</th></tr>';
+  }
+  return h+'</tbody></table></div>';
+}
+function riceTable(){
+  return '<div class="scroll"><table class="t"><thead><tr><th>Đặc điểm</th><th>Cây mẹ: Giống lúa OM2517</th><th>Cây bố: Giống lúa IR58025A</th><th>Cây con: Giống lúa OM6976</th></tr></thead><tbody>'+
+  [['Năng suất','Trung bình','Cao','Cao'],['Chất lượng gạo','Trung bình','Tốt','Tốt'],['Chống chịu sâu bệnh','Tốt','Kém','Tốt'],['Thời gian sinh trưởng','Trung bình','Ngắn','Ngắn'],['Khả năng thích nghi','Tốt','Kém','Tốt']]
+  .map(function(r){return '<tr><td>'+r.join('</td><td>')+'</td></tr>'}).join('')+'</tbody></table></div>';
+}
+function procSvg(){
+  return '<figure class="fig"><svg viewBox="0 0 360 100" width="360" role="img" aria-label="Sơ đồ DNA, RNA, protein với ba quá trình đánh số 1, 2, 3" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Source Sans 3, sans-serif">'+
+  '<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>'+
+  '<path d="M54 46C54 4 4 4 4 61C4 88 30 92 52 78" marker-end="url(#ah)"/>'+
+  '<text x="28" y="14" fill="currentColor" stroke="none" font-size="15" font-weight="600">(1)</text>'+
+  '<rect x="36" y="46" width="64" height="30" rx="15" stroke-width="1.4"/><text x="68" y="66" text-anchor="middle" fill="currentColor" stroke="none" font-size="14" font-weight="600">DNA</text>'+
+  '<path d="M102 61H166" marker-end="url(#ah)"/><text x="134" y="52" text-anchor="middle" fill="currentColor" stroke="none" font-size="15" font-weight="600">(2)</text>'+
+  '<rect x="170" y="46" width="64" height="30" rx="15" stroke-width="1.4"/><text x="202" y="66" text-anchor="middle" fill="currentColor" stroke="none" font-size="14" font-weight="600">RNA</text>'+
+  '<path d="M236 61H286" marker-end="url(#ah)"/><text x="261" y="52" text-anchor="middle" fill="currentColor" stroke="none" font-size="15" font-weight="600">(3)</text>'+
+  '<rect x="290" y="46" width="66" height="30" rx="15" stroke-width="1.4"/><text x="323" y="66" text-anchor="middle" fill="currentColor" stroke="none" font-size="14" font-weight="600">Protein</text>'+
+  '</svg></figure>';
+}
+function figure(k){
+  if(k==='codon')return codonTable();
+  if(k==='rice')return riceTable();
+  if(k==='proc')return procSvg();
+  if(k==='chrom')return '<figure class="fig"><img src="fig32.jpg" alt="Hình các mức cuộn xoắn của NST, ký hiệu từ a đến e. Giai đoạn e là NST ở dạng đã cuộn xoắn cực đại." width="340"><figcaption>Hình minh hoạ cho câu hỏi (cắt từ đề gốc).</figcaption></figure>';
+  return '';
+}
+
+/* ---------- Trạng thái và dựng giao diện ---------- */
+var S={}, DOM={}, cur=0, panelEls={};
+function fresh(i){S[i]={a1:{},a2:{},done:false,sec:0,res:null}}
+VERS.forEach(function(v,i){fresh(i)});
+
+function totals(v){return {m:v.p1.length,t:v.p2o.length}}
+
+function buildPaper(i){
+  var v=VERS[i], html='<div class="sheet" id="sheet'+i+'">';
+  html+='<h2 class="sec">Phần I. Trắc nghiệm nhiều lựa chọn<small>Mỗi câu chỉ có một đáp án đúng. Chọn một đáp án cho mỗi câu.</small></h2>';
+  v.p1.forEach(function(q,k){
+    html+='<article class="q" id="v'+i+'m'+q.n+'" data-kind="m" data-n="'+q.n+'"><div class="q-head"><span class="q-num">Câu '+(k+1)+'</span><span class="flag" hidden></span></div>'+
+    '<div class="q-text">'+q.t+'</div>'+(q.fig?figure(q.fig):'')+'<div class="opts" role="radiogroup" aria-label="Câu '+(k+1)+'">'+
+    q.o.map(function(o,j){return '<label class="opt"><input type="radio" name="v'+i+'m'+q.n+'" value="'+j+'"><span class="ltr">'+L[j]+'</span><span class="otx">'+o+'</span></label>'}).join('')+'</div></article>';
+  });
+  html+='<h2 class="sec">Phần II. Trắc nghiệm đúng sai<small>Trong mỗi ý a), b), c), d) của mỗi câu, chọn Đúng hoặc Sai.</small></h2>';
+  v.p2o.forEach(function(q,k){
+    html+='<article class="q" id="v'+i+'t'+q.n+'" data-kind="t" data-n="'+q.n+'"><div class="q-head"><span class="q-num">Câu '+(k+1)+'</span><span class="flag" hidden></span></div>'+
+    '<div class="q-text">'+q.t+'</div>'+(q.fig?figure(q.fig):'')+'<div class="tfs">'+
+    q.s.map(function(s,j){var nm='v'+i+'t'+q.n+'-'+j;return '<div class="tf-row" data-j="'+j+'"><div class="tf-q"><b>'+'abcd'[j]+')</b> '+s.t+'</div><div class="seg" role="radiogroup" aria-label="Ý '+'abcd'[j]+'"><label><input type="radio" name="'+nm+'" value="T">Đúng</label><label><input type="radio" name="'+nm+'" value="F">Sai</label></div><div class="why" hidden></div></div>'}).join('')+'</div></article>';
+  });
+  html+='</div>';
+  var wrap=mk('<div class="paper" id="paper'+i+'" hidden><div class="result" hidden></div>'+html+'</div>');
+  wrap.addEventListener('change',function(e){
+    var inp=e.target; if(!inp||inp.type!=='radio'||S[i].done)return;
+    var art=inp.closest('.q'), n=+art.getAttribute('data-n');
+    if(art.getAttribute('data-kind')==='m'){S[i].a1[n]=+inp.value}
+    else{var j=+inp.closest('.tf-row').getAttribute('data-j');(S[i].a2[n]=S[i].a2[n]||{})[j]=inp.value}
+    refresh(i);
+  });
+  return wrap;
+}
+
+function buildPanel(i){
+  var v=VERS[i], p='<div class="palhead">Phần I</div><div class="grid">';
+  v.p1.forEach(function(q,k){p+='<button type="button" class="cell" data-t="v'+i+'m'+q.n+'" aria-label="Đến câu '+(k+1)+'">'+(k+1)+'</button>'});
+  p+='</div><div class="palhead" style="margin-top:12px">Phần II</div><div class="grid">';
+  v.p2o.forEach(function(q,k){p+='<button type="button" class="cell" data-t="v'+i+'t'+q.n+'" aria-label="Đến câu đúng sai '+(k+1)+'">'+(k+1)+'</button>'});
+  p+='</div>';
+  return mk('<div class="pal" data-v="'+i+'">'+p+'</div>');
+}
+
+function stats(i){
+  var v=VERS[i], s=S[i], done=0, cells=[];
+  v.p1.forEach(function(q){var a=s.a1[q.n]!==undefined;if(a)done++;cells.push(['m',q.n,a?'done':''])});
+  v.p2o.forEach(function(q){var c=s.a2[q.n]?Object.keys(s.a2[q.n]).length:0;if(c===4)done++;cells.push(['t',q.n,c===4?'done':(c>0?'part':'')])});
+  return {done:done,total:v.p1.length+v.p2o.length,cells:cells};
+}
+
+function refresh(i){
+  var st=stats(i), s=S[i];
+  if(i===cur){
+    $('#doneTxt').textContent=st.done+'/'+st.total+' câu đã làm';
+    $('#meterBar').style.width=(st.done/st.total*100)+'%';
+  }
+  if(!s.done){
+    st.cells.forEach(function(c){
+      var b=$('[data-t="v'+i+c[0]+c[1]+'"]',DOM[i].pal);
+      b.className='cell '+c[2];
+    });
+  }
+  updateTab(i,st);
+}
+function updateTab(i,st){
+  var t=$('#tab'+i); if(!t)return; st=st||stats(i);
+  var s=S[i], txt=s.done?(s.res.s10>=0?fmt(s.res.s10)+' điểm':''):(st.done?st.done+'/'+st.total:'');
+  $('.st',t).textContent=txt;
+}
+
+function grade(i){
+  var v=VERS[i], s=S[i], mOK=0, tOK=0, tPts=0, keys=[];
+  v.p1.forEach(function(q){
+    var art=$('#v'+i+'m'+q.n), pick=s.a1[q.n], ok=pick===q.a;
+    if(ok)mOK++;
+    var cell=$('[data-t="v'+i+'m'+q.n+'"]',DOM[i].pal);
+    cell.className='cell '+(pick===undefined?'skip':(ok?'ok':'bad'));
+    art.classList.add(ok?'ok-q':'bad-q');
+    var f=$('.flag',art); f.hidden=false; f.className='flag '+(ok?'ok':'bad'); f.textContent=pick===undefined?'Chưa làm':(ok?'Đúng':'Sai');
+    if(pick===undefined)f.className='flag bad';
+    $$('.opt',art).forEach(function(o,j){
+      var inp=$('input',o); inp.disabled=true;
+      if(j===q.a){o.classList.add('key');o.querySelector('.otx').insertAdjacentHTML('beforeend','<span class="tag">Đáp án đúng</span>')}
+      else if(j===pick){o.classList.add('miss');o.querySelector('.otx').insertAdjacentHTML('beforeend','<span class="tag">Bạn chọn</span>')}
+    });
+  });
+  v.p2o.forEach(function(q){
+    var art=$('#v'+i+'t'+q.n), ans=s.a2[q.n]||{}, c=0;
+    $$('.tf-row',art).forEach(function(r,j){
+      var ok=ans[j]===q.s[j].a; if(ok)c++;
+      r.classList.add(ok?'ok':'bad');
+      $$('input',r).forEach(function(x){x.disabled=true});
+      var w=$('.why',r); w.hidden=false;
+      w.innerHTML='<b>'+(ans[j]===undefined?'Chưa chọn. ':(ok?'Đúng. ':'Chưa đúng. '))+'Đáp án: '+(q.s[j].a==='T'?'Đúng':'Sai')+'.</b> '+q.s[j].w;
+    });
+    tOK+=c; tPts+=TF_PTS[c];
+    var cell=$('[data-t="v'+i+'t'+q.n+'"]',DOM[i].pal);
+    cell.className='cell '+(c===4?'ok':(Object.keys(ans).length===0?'skip':'bad'));
+    art.classList.add(c===4?'ok-q':'bad-q');
+    var f=$('.flag',art); f.hidden=false; f.className='flag '+(c===4?'ok':'bad'); f.textContent=c+'/4 ý đúng';
+  });
+  var raw=mOK*MCQ_PT+tPts, max=v.p1.length*MCQ_PT+v.p2o.length*1;
+  s.res={mOK:mOK,tOK:tOK,raw:raw,max:max,s10:raw/max*10};
+  s.done=true;
+  $('#sheet'+i).classList.add('locked');
+  showResult(i);
+  refresh(i); updateTab(i);
+  syncPanel();
+}
+
+function showResult(i){
+  var v=VERS[i], r=S[i].res, box=$('#paper'+i+' .result');
+  var keyList=v.p1.map(function(q,k){return (k+1)+'-'+L[q.a]}).join('</span><span>');
+  var tfKey=v.p2o.map(function(q,k){return 'Câu '+(k+1)+': '+q.s.map(function(s,j){return 'abcd'[j]+(s.a==='T'?'Đ':'S')}).join(' ')}).join('</span><span>');
+  box.innerHTML='<div class="score"><div class="big">'+fmt(r.s10)+'<small> / 10</small></div><div class="break"><span>Phần I: <b>'+r.mOK+'/'+v.p1.length+'</b> câu đúng</span><span>Phần II: <b>'+r.tOK+'/'+(v.p2o.length*4)+'</b> ý đúng</span><span>Thời gian: <b>'+clock(S[i].sec)+'</b></span></div></div>'+
+  '<div class="res-actions"><button type="button" class="btn" id="btnWrong">Chỉ xem câu sai</button><button type="button" class="btn" id="btnRedo">Làm lại mã đề này</button></div>'+
+  '<details class="key-list"><summary>Bảng đáp án mã đề '+v.code+'</summary><div class="keys"><span>'+keyList+'</span></div><div class="keys"><span>'+tfKey+'</span></div></details>'+
+  '<p class="note">Điểm quy đổi thang 10: Phần I tính 0,25 điểm mỗi câu; Phần II tính theo số ý đúng trong câu (1 ý 0,1; 2 ý 0,25; 3 ý 0,5; 4 ý 1 điểm).</p>';
+  box.hidden=false;
+  $('#btnWrong',box).addEventListener('click',function(){
+    var p=$('#paper'+i), on=p.classList.toggle('hide-ok');
+    this.textContent=on?'Xem tất cả câu':'Chỉ xem câu sai';
+  });
+  $('#btnRedo',box).addEventListener('click',function(){redo(i)});
+  box.scrollIntoView({block:'start',behavior:'smooth'});
+}
+
+function redo(i){
+  fresh(i);
+  DOM[i].paper.remove(); DOM[i].pal.remove();
+  DOM[i]=null; show(i); updateTab(i);
+  window.scrollTo({top:0});
+}
+
+/* ---------- Thanh bên ---------- */
+function buildPanelShell(){
+  var p=$('#panel');
+  p.innerHTML='<div class="pbar"><span class="clock" id="clock" role="timer" aria-label="Thời gian làm bài">00:00</span><span class="prog-t" id="doneTxt"></span></div>'+
+  '<div class="meter"><i id="meterBar"></i></div>'+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" id="btnSubmit" style="flex:1">Nộp bài</button><button type="button" class="btn tog" id="btnPal" aria-expanded="false">Danh sách câu</button></div>'+
+  '<div class="confirm" id="confirm" hidden><div id="confirmTxt"></div><div class="row"><button type="button" class="btn primary" id="yes">Nộp bài</button><button type="button" class="btn" id="no">Làm tiếp</button></div></div>'+
+  '<div id="palHost"></div>';
+  $('#btnSubmit').addEventListener('click',function(){
+    if(S[cur].done)return;
+    var st=stats(cur), left=st.total-st.done;
+    $('#confirmTxt').textContent=left>0?'Còn '+left+' câu chưa làm xong. Nộp bài bây giờ?':'Bạn đã làm hết các câu. Nộp bài?';
+    $('#confirm').hidden=false;
+    $('#yes').focus();
+  });
+  $('#yes').addEventListener('click',function(){$('#confirm').hidden=true;grade(cur)});
+  $('#no').addEventListener('click',function(){$('#confirm').hidden=true});
+  $('#btnPal').addEventListener('click',function(){
+    var o=p.classList.toggle('open'); this.setAttribute('aria-expanded',o)
+  });
+  $('#palHost').addEventListener('click',function(e){
+    var b=e.target.closest('.cell'); if(!b)return;
+    var t=document.getElementById(b.getAttribute('data-t'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});p.classList.remove('open');$('#btnPal').setAttribute('aria-expanded','false')}
+  });
+}
+function syncPanel(){
+  var s=S[cur], b=$('#btnSubmit');
+  b.disabled=s.done; b.textContent=s.done?'Đã nộp bài':'Nộp bài';
+  $('#clock').textContent=clock(s.sec);
+  $('#confirm').hidden=true;
+}
+
+/* ---------- Chuyển mã đề ---------- */
+function show(i){
+  cur=i;
+  if(!DOM[i]){
+    DOM[i]={paper:buildPaper(i),pal:buildPanel(i)};
+    $('#paper').appendChild(DOM[i].paper); $('#palHost').appendChild(DOM[i].pal);
+  }
+  VERS.forEach(function(_,k){
+    if(DOM[k]){DOM[k].paper.hidden=(k!==i);DOM[k].pal.hidden=(k!==i)}
+    $('#tab'+k).setAttribute('aria-selected',k===i);
+  });
+  syncPanel(); refresh(i);
+  if(S[i].done)DOM[i].paper.hidden=false;
+}
+function buildTabs(){
+  var t=$('#tabs');
+  VERS.forEach(function(v,i){
+    var b=mk('<button type="button" role="tab" class="tab" id="tab'+i+'" aria-selected="false">Mã đề '+v.code+'<span class="st"></span></button>');
+    b.addEventListener('click',function(){show(i);window.scrollTo({top:0})});
+    t.appendChild(b);
+  });
+}
+
+buildTabs(); buildPanelShell(); show(0);
+setInterval(function(){
+  var s=S[cur]; if(s.done||document.hidden)return;
+  s.sec++; $('#clock').textContent=clock(s.sec);
+},1000);
+})();
+</script>
