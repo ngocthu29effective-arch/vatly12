@@ -1,0 +1,604 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Đề ôn tập Lý 12</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Bài kiểm tra Vật lí lớp 12 gồm 4 mã đề đảo thứ tự câu, có ba phần: trắc nghiệm, đúng sai và trả lời ngắn điền số vào 4 ô. Nội dung: chất khí, định luật Boyle và Charles, nhiệt dung riêng, nhiệt nóng chảy, nhiệt hóa hơi, nguyên lí I nhiệt động lực học. Nộp bài để xem điểm và lời giải. Còn gọi là đề cương ôn tập Lý 12.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700&family=IBM+Plex+Mono:wght@500&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: một cột đề thi bên trái, bảng theo dõi bài làm dính bên phải; trên điện thoại bảng này thành thanh dính phía trên.
+   Chi tiết riêng: đáp án được khoanh bằng mực bút bi; phần trả lời ngắn có 4 ô vuông, mỗi ô một ký tự. */
+:root{
+  --bg:#F2F4F8; --surface:#FFFFFF; --ink:#141B2B; --muted:#5A6478; --line:#D6DBE5;
+  --pen:#2447B8; --pen-soft:#E6ECFB;
+  --ok:#1E7B4F; --ok-soft:#E1F2E8; --bad:#B3261E; --bad-soft:#FBE7E5;
+  --f-head:'Be Vietnam Pro',system-ui,sans-serif; --f-body:'Source Sans 3',system-ui,sans-serif; --f-mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F131C; --surface:#181E2B; --ink:#E8ECF5; --muted:#9AA3B8; --line:#2A3244;
+  --pen:#92AAFF; --pen-soft:#1E2A52; --ok:#5CCB93; --ok-soft:#14322A; --bad:#FF8A80; --bad-soft:#3A1E1C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F131C; --surface:#181E2B; --ink:#E8ECF5; --muted:#9AA3B8; --line:#2A3244;
+  --pen:#92AAFF; --pen-soft:#1E2A52; --ok:#5CCB93; --ok-soft:#14322A; --bad:#FF8A80; --bad-soft:#3A1E1C; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.wrap{max-width:1060px;margin:0 auto}
+header.top{padding:24px 0 8px}
+h1{font:700 26px/1.2 var(--f-head);margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:6px 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.tab{font:500 14px var(--f-mono);letter-spacing:.02em;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.tab[aria-selected="true"]{border-color:var(--pen);box-shadow:inset 0 0 0 1px var(--pen);color:var(--pen)}
+.tab .st{font:600 12px var(--f-body);color:var(--muted)}
+.tab[aria-selected="true"] .st{color:var(--pen)}
+button:focus-visible,.cell:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start}
+.panel{position:sticky;top:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.pbar{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.clock{font:500 22px var(--f-mono);font-variant-numeric:tabular-nums}
+.prog-t{font-size:14px;color:var(--muted)}
+.meter{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--pen);transition:width .2s}
+.btn{font:600 15px var(--f-body);border-radius:8px;padding:10px 16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--pen);border-color:var(--pen);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0F131C}}
+:root[data-theme="dark"] .btn.primary{color:#0F131C}
+.btn[disabled]{opacity:.55;cursor:default}
+.confirm{border:1px solid var(--pen);background:var(--pen-soft);border-radius:8px;padding:12px;font-size:15px}
+.confirm .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.palhead{font:600 12px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px}
+.cell{font:500 13px var(--f-mono);height:34px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0;font-variant-numeric:tabular-nums}
+.cell.done{border-color:var(--pen);background:var(--pen-soft);color:var(--pen)}
+.cell.part{border-color:var(--pen);border-style:dashed;color:var(--pen)}
+.cell.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.cell.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.cell.skip{border-color:var(--bad);border-style:dashed;color:var(--bad)}
+.tog{display:none}
+
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 22px 10px}
+.sec{font:700 13px var(--f-head);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:20px 0 4px;margin:0}
+.sec small{display:block;font:400 15px var(--f-body);letter-spacing:0;text-transform:none;margin-top:4px;color:var(--muted)}
+.q{padding:18px 0;border-top:1px solid var(--line);scroll-margin-top:90px}
+.sec + .q{border-top:0}
+.q-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.q-num{font:700 15px var(--f-head);color:var(--pen)}
+.flag{font:600 12px var(--f-body);padding:2px 10px;border-radius:999px}
+.flag.ok{background:var(--ok-soft);color:var(--ok)} .flag.bad{background:var(--bad-soft);color:var(--bad)}
+.q-text{max-width:70ch}
+sub,sup{line-height:0}
+.opts{display:grid;gap:2px;margin-top:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:7px 10px;border-radius:10px;cursor:pointer;position:relative;min-width:0}
+.opt:hover{background:var(--bg)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt:has(input:focus-visible){outline:2px solid var(--pen);outline-offset:1px}
+.ltr{flex:none;width:28px;height:28px;display:grid;place-items:center;font:600 14px var(--f-head);border:1.5px solid transparent;color:var(--muted);border-radius:50%}
+.otx{padding-top:2px;min-width:0;overflow-wrap:anywhere}
+.opt:has(input:checked){background:var(--pen-soft)}
+.opt:has(input:checked) .ltr{border-color:var(--pen);color:var(--pen);border-radius:52% 48% 50% 50% / 55% 50% 50% 45%;transform:rotate(-6deg)}
+.sheet.locked .opt{cursor:default}
+.sheet.locked .opt:hover{background:transparent}
+.opt.key{background:var(--ok-soft)!important}
+.opt.key .ltr{border-color:var(--ok)!important;color:var(--ok)!important;transform:none!important;border-radius:50%!important}
+.opt.miss{background:var(--bad-soft)!important}
+.opt.miss .ltr{border-color:var(--bad)!important;color:var(--bad)!important;transform:none!important;border-radius:50%!important}
+.tag{font:600 12px var(--f-body);margin-left:8px;white-space:nowrap}
+.key .tag{color:var(--ok)} .miss .tag{color:var(--bad)}
+
+.fig{margin:12px 0 2px}
+.fig svg{max-width:100%;height:auto;display:block;color:var(--ink)}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.fig .scroll{margin-top:0}
+.scroll{overflow-x:auto;max-width:100%}
+
+.tf-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.tf-row:first-child{border-top:0}
+.tf-q{min-width:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg label{padding:6px 14px;font:600 14px var(--f-body);cursor:pointer;position:relative;background:var(--surface);color:var(--muted)}
+.seg label+label{border-left:1px solid var(--line)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--pen);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg label:has(input:checked){color:#0F131C}}
+:root[data-theme="dark"] .seg label:has(input:checked){color:#0F131C}
+.seg label:has(input:focus-visible){outline:2px solid var(--pen);outline-offset:-2px}
+.sheet.locked .seg label{cursor:default}
+.tf-row.ok{background:var(--ok-soft)} .tf-row.bad{background:var(--bad-soft)}
+.tf-row.ok,.tf-row.bad{padding-left:8px;padding-right:8px;border-radius:8px}
+.why{grid-column:1/-1;font-size:14px;color:var(--muted)} .why b{color:var(--ink)}
+.mwhy{margin-top:8px;padding:8px 12px;background:var(--bg);border-radius:8px}
+
+.sa-row{padding:10px 0;border-top:1px dashed var(--line);border-radius:8px}
+.sa-row:first-of-type{border-top:0}
+.sa-q{margin-bottom:8px;max-width:70ch}
+.sa-hint{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.boxes{display:flex;gap:8px}
+.sq{width:46px;height:50px;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:500 22px var(--f-mono);text-align:center;padding:0;caret-color:var(--pen)}
+.sq:focus{outline:2px solid var(--pen);outline-offset:1px;border-color:var(--pen)}
+.sq:not(:placeholder-shown){border-color:var(--pen)}
+.sq.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.sq.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.sa-row .why{margin-top:8px}
+.sa-row.ok,.sa-row.bad{padding-left:8px;padding-right:8px}
+
+.result{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:20px 22px;margin-bottom:16px}
+.score{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:flex-end}
+.big{font:700 52px/1 var(--f-head);font-variant-numeric:tabular-nums}
+.big small{font-size:20px;color:var(--muted);font-weight:500}
+.break{display:flex;flex-direction:column;gap:2px;color:var(--muted)}
+.break b{color:var(--ink)}
+.res-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.note{font-size:13px;color:var(--muted);margin:12px 0 0}
+details.key-list{margin-top:14px;font-size:14px}
+details.key-list summary{cursor:pointer;font-weight:600}
+.keys{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-family:var(--f-mono);font-size:13px}
+.hide-ok .q.ok-q{display:none}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .panel{order:-1;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;border-radius:0 0 12px 12px;padding:10px 12px;gap:8px;margin:0 -4px}
+  .tog{display:inline-block}
+  .pal{display:none;max-height:42vh;overflow:auto}
+  .panel.open .pal{display:block}
+  .sheet{padding:2px 14px 8px}
+  .q{scroll-margin-top:120px}
+  .big{font-size:44px}
+  .tf-row{grid-template-columns:1fr}
+  .panel .btn{padding:8px 12px}
+  .pbar .clock{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1>Đề ôn tập Lý 12</h1>
+    <p class="sub">Chất khí và nhiệt: định luật Boyle, Charles, nhiệt dung riêng, nhiệt nóng chảy, nhiệt hóa hơi, nguyên lí I. 4 mã đề, cùng câu hỏi, khác thứ tự.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+  </header>
+  <div class="layout">
+    <main id="paper" aria-live="polite"></main>
+    <aside class="panel" id="panel" aria-label="Bài làm"></aside>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var L=['A','B','C','D'], MCQ_PT=0.25, SA_PT=0.25, TF_PTS=[0,0.1,0.25,0.5,1];
+
+/* ---------- Phần I: trắc nghiệm nhiều lựa chọn ---------- */
+var P1=[
+{n:1,t:'Người ta truyền cho khí trong xilanh nhiệt lượng 1000 J. Khí nở ra thực hiện công 400 J đẩy pit-tông đi lên. Độ biến thiên nội năng của khí bằng:',o:['400 J','1000 J.','1400 J.','600 J.'],a:3,w:'ΔU = Q + A = 1000 − 400 = 600 J (khí thực hiện công nên A = −400 J).'},
+{n:2,t:'Theo trang web của trung tâm dự báo khí tượng thủy văn Quốc gia ngày 08/12/2025 thông báo nhiệt độ ở một tỉnh X thấp nhất 17 °C và cao nhất 25 °C. Sự chênh lệch này trong thang nhiệt độ Kelvin là bao nhiêu K?',o:['8 K.','273 K','18 K.','28 K.'],a:0,w:'Độ chênh lệch 25 − 17 = 8 °C, bằng 8 K.'},
+{n:3,t:'Khi một lượng khí lí tưởng xác định dãn nở đẳng nhiệt thì mật độ phân tử khí sẽ:',o:['tăng tỉ lệ nghịch với áp suất.','giảm tỉ lệ thuận với áp suất.','tăng, không tỉ lệ với áp suất.','không thay đổi.'],a:1},
+{n:4,t:'Nhiệt dung riêng của đồng là 380 J/kg.K, cho biết nhiệt lượng cần thiết để:',o:['1 g đồng nóng lên thêm 1 °C là 380 J.','2 g đồng nóng lên thêm 1 °C là 380 J.','1 kg đồng nóng lên thêm 1 °C là 380 J.','1 kg đồng nóng lên thêm 2 °C là 380 J.'],a:2},
+{n:5,t:'Trong hệ toạ độ (V, T) đường biểu diễn nào sau đây là đường đẳng áp?',o:['Đường thẳng song song với trục hoành.','Đường thẳng kéo dài đi qua gốc tọa độ.','Đường hypebol.','Đường thẳng song song với trục tung.'],a:1},
+{n:6,t:'Định luật Charles cho biết hệ thức liên hệ giữa',o:['thể tích, áp suất và nhiệt độ của khí lý tưởng.','áp suất và nhiệt độ khi thể tích không đổi.','thể tích và áp suất khí khi nhiệt độ không đổi.','thể tích và nhiệt độ tuyệt đối khi áp suất không đổi.'],a:3},
+{n:7,t:'Một khối khí lí tưởng thực hiện quá trình biến đổi đẳng tích ở hai thể tích khác nhau được biểu diễn như Hình 7.1. Quan hệ giữa V<sub>1</sub> và V<sub>2</sub> là:',fig:'pT7',o:['V<sub>1</sub> = V<sub>2</sub>.','V<sub>1</sub> &gt; V<sub>2</sub>.','V<sub>1</sub> &lt; V<sub>2</sub>.','không so sánh được.'],a:1,w:'Đẳng tích: p = (nR/V)·T nên đường dốc hơn ứng với thể tích nhỏ hơn. Đường V<sub>2</sub> dốc hơn đường V<sub>1</sub> ⇒ V<sub>2</sub> &lt; V<sub>1</sub>.'},
+{n:8,t:'Chỉ ra câu <b><i>sai</i></b> về mô hình động học phân tử cấu tạo chất',o:['Các chất được cấu tạo từ các hạt riêng biệt là phân tử.','Các phân tử chuyển động không ngừng.','Giữa các phân tử có lực liên kết phân tử.','Các chất không thể chuyển từ thể này sang thể khác.'],a:3},
+{n:9,t:'Sự hóa hơi xảy ra trên bề mặt chất lỏng gọi là',o:['bay hơi.','ngưng kết.','đông đặc.','nóng chảy.'],a:0},
+{n:10,t:'Xét một khối khí chứa trong bình kín. Khi nhiệt độ tăng, áp suất khối khí trong bình tăng lên là do',o:['các phân tử khí chuyển động chậm hơn, va chạm vào thành bình yếu hơn, làm áp suất tăng.','các phân tử khí chuyển động nhanh hơn, va chạm vào thành bình mạnh hơn, làm áp suất tăng.','khối lượng phân tử khí tăng nên va chạm với thành bình mạnh hơn, làm áp suất tăng.','số lượng phân tử tăng nên số va chạm vào thành bình tăng lên, làm áp suất tăng.'],a:1},
+{n:11,t:'Nhiệt nóng chảy riêng của đồng là 1,8.10<sup>5</sup> J/kg. Chọn đáp án đầy đủ nhất?',o:['Khối đồng cần thu nhiệt lượng 1,8.10<sup>5</sup> J để hoá lỏng.','Mỗi kilôgam đồng toả ra nhiệt lượng 1,8.10<sup>5</sup> J khi hoá lỏng hoàn toàn.','Khối đồng sẽ toả ra nhiệt lượng 1,8.10<sup>5</sup> J khi nóng chảy hoàn toàn.','Mỗi kilôgam đồng cần thu nhiệt lượng 1,8.10<sup>5</sup> J để hoá lỏng hoàn toàn ở nhiệt độ nóng chảy.'],a:3},
+{n:12,t:'Đâu là nhóm các thông số trạng thái của một lượng khí xác định?',o:['Khối lượng, nhiệt độ, thể tích.','Áp suất, nhiệt độ, khối lượng.','Áp suất, nhiệt độ, thể tích.','Khối lượng, áp suất, thể tích.'],a:2},
+{n:13,t:'Quy ước dấu nào sau đây phù hợp với định luật I của Nhiệt động lực học?',o:['Vật nhận công: A &lt; 0; vật nhận nhiệt lượng: Q &lt; 0.','Vật thực hiện công: A &lt; 0; vật nhận nhiệt lượng: Q &lt; 0.','Vật nhận công: A &gt; 0; vật nhận nhiệt lượng: Q &gt; 0.','Vật thực hiện công: A &gt; 0; vật truyền nhiệt lượng: Q &gt; 0.'],a:2},
+{n:14,t:'Nhiệt lượng cần cung cấp cho 0,5 kg nước ở 0 °C đến khi nó sôi là bao nhiêu? Biết nhiệt dung của nước là 4180 J/kg.K?',o:['5.10<sup>5</sup> J.','3.10<sup>5</sup> J.','2,09.10<sup>5</sup> J.','4,18.10<sup>5</sup> J.'],a:2,w:'Q = mcΔt = 0,5 × 4180 × (100 − 0) = 209 000 J = 2,09.10<sup>5</sup> J.'},
+{n:15,t:'Hãy tìm ý <b><i>không đúng</i></b> với mô hình động học phân tử trong các ý sau:',o:['Tốc độ chuyển động của các phân tử cấu tạo nên vật càng lớn thì thể tích của vật càng lớn.','Các chất được cấu tạo từ các hạt riêng biệt là phân tử.','Các phân tử chuyển động không ngừng.','Giữa các phân tử có lực tương tác gọi là lực liên kết phân tử.'],a:0},
+{n:16,t:'Điểm đóng băng và sôi của nước theo thang nhiệt độ Kelvin là',o:['273 K và 373 K','0 K và 100 K','73 K và 37 K','32 K và 212 K'],a:0},
+{n:17,t:'Với cùng một chất, quá trình chuyển thể nào sẽ làm giảm lực tương tác giữa các phân tử nhiều nhất?',fig:'phase',o:['Đông đặc','Ngưng tụ.','Hoá hơi.','Nóng chảy.'],a:2},
+{n:18,t:'Đồ thị nào sau đây biểu diễn sự thay đổi nhiệt độ theo thời gian của viên nước đá ở 0 °C trong bình nhiệt lượng kế.',fig:'ice',o:['Đồ thị (1).','Đồ thị (2)','Đồ thị (3).','Đồ thị (4).'],a:0,w:'Nước đá ở 0 °C đang nóng chảy nên nhiệt độ giữ nguyên 0 °C. Khi tan hết, nhiệt độ nước mới tăng dần.'},
+{n:19,t:'Chất khí <b>không</b> có tính chất nào sau đây?',o:['Không có hình dạng xác định.','Dễ dàng bị nén.','Có thể tích xác định.','Các phân tử chuyển động hỗn loạn không ngừng.'],a:2},
+{n:20,t:'Nhiệt lượng cần cung cấp cho 2 kg nước đá (thể rắn) ở nhiệt độ 0 °C là bao nhiêu để chuyển lên nhiệt độ 60 °C. Biết nhiệt dung riêng của nước là 4200 J/kg.K, nhiệt nóng chảy riêng của nước đá là 3,4.10<sup>5</sup> J/kg.',o:['0,72.10<sup>6</sup> J.','1,184.10<sup>6</sup> J.','2,254.10<sup>6</sup> J.','1,548.10<sup>6</sup> J.'],a:1,w:'Q = λm + mcΔt = 3,4.10<sup>5</sup> × 2 + 2 × 4200 × 60 = 6,8.10<sup>5</sup> + 5,04.10<sup>5</sup> = 1,184.10<sup>6</sup> J.'},
+{n:21,t:'Theo mô hình động học phân tử chất khí, áp suất của một khối lượng khí nhất định chứa trong một bình kín có thể tích xác định giảm là bởi vì (1) tốc độ trung bình của các phân tử khí giảm. (2) các phân tử khí va chạm với thành bình chứa mạnh hơn. (3) nhiệt độ của chất khí giảm. (Những) nhận định nào đúng?',o:['(2).','(1) và (2).','(1) và (3).','(1), (2) và (3).'],a:2},
+{n:22,t:'Trong hệ tọa độ (T, V), đường đẳng áp là',o:['đường thẳng song song với trục hoành.','đường thẳng vuông góc với trục hoành.','đường hyperbol.','đường thẳng có đường kéo dài đi qua gốc tọa độ.'],a:3},
+{n:23,t:'Nhiệt nóng chảy riêng của nước đá là 3,4.10<sup>5</sup> J/kg. Nhiệt lượng cần cung cấp để làm nóng chảy 100 g nước đá ở 0 °C là',o:['340 J.','340.10<sup>5</sup> J.','34.10<sup>7</sup> J.','34.10<sup>3</sup> J.'],a:3,w:'Q = λm = 3,4.10<sup>5</sup> × 0,1 = 3,4.10<sup>4</sup> J = 34.10<sup>3</sup> J.'},
+{n:24,t:'Nén khí đẳng nhiệt từ thể tích 9 lít đến thể tích 6 lít thì áp suất tăng một lượng Δp = 50 kPa. Áp suất ban đầu của khí đó là',o:['40 kPa.','60 kPa.','80 kPa.','100 kPa'],a:3,w:'p<sub>1</sub>·9 = (p<sub>1</sub> + 50)·6 ⇒ 3p<sub>1</sub> = 300 ⇒ p<sub>1</sub> = 100 kPa.'}
+];
+
+/* ---------- Phần II: đúng / sai (T = đúng, F = sai) ---------- */
+var P2=[
+{n:25,t:'Trong các phát biểu sau đây về sự bay hơi và sự sôi của chất lỏng, phát biểu nào đúng, phát biểu nào sai?',s:[
+ {t:'Sự bay hơi là sự hóa hơi xảy ra ở mặt thoáng của khối chất lỏng.',a:'T',w:'Bay hơi chỉ xảy ra ở bề mặt thoáng của chất lỏng.'},
+ {t:'Sự hóa hơi xảy ra ở cả mặt thoáng và trong lòng chất lỏng của khối chất lỏng khi chất lỏng sôi.',a:'T',w:'Khi sôi, hơi hình thành cả ở bề mặt lẫn bên trong lòng chất lỏng (các bọt khí).'},
+ {t:'Sự bay hơi diễn ra chỉ ở một số nhiệt độ xác định.',a:'F',w:'Sự bay hơi diễn ra ở mọi nhiệt độ.'},
+ {t:'Sự sôi diễn ra ở nhiệt độ sôi.',a:'T',w:'Mỗi chất lỏng sôi ở một nhiệt độ xác định (ứng với áp suất khí trên mặt thoáng).'}]},
+{n:26,t:'Một khối khí lí tưởng thực hiện các quá trình biến đổi trạng thái (1) → (2) → (3) như được mô tả trong hình bên. Biết p<sub>2</sub> = 2p<sub>1</sub>; V<sub>3</sub> = 2V<sub>1</sub>. Mỗi ý sau đây là đúng hay sai?',fig:'pV',s:[
+ {t:'(1) → (2) là quá trình đẳng nhiệt.',a:'T',w:'Đường biểu diễn (1) → (2) là một cung hypebol trên đồ thị (p, V), tức p·V không đổi.'},
+ {t:'(2) → (3) là quá trình đẳng áp.',a:'T',w:'Đoạn thẳng nằm ngang trên đồ thị (p, V): áp suất không đổi.'},
+ {t:'Thể tích khí ở trạng thái (2) là V<sub>2</sub> = <sup>1</sup>⁄<sub>3</sub>V<sub>1</sub>.',a:'F',w:'Đẳng nhiệt: p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub> = 2p<sub>1</sub>V<sub>2</sub> ⇒ V<sub>2</sub> = V<sub>1</sub>/2.'},
+ {t:'Nhiệt độ khí ở trạng thái (3) gấp 3 lần nhiệt độ khí ở trạng thái (1): T<sub>3</sub> = 3T<sub>1</sub>.',a:'F',w:'T<sub>2</sub> = T<sub>1</sub>. Đẳng áp (2) → (3): T<sub>3</sub>/T<sub>2</sub> = V<sub>3</sub>/V<sub>2</sub> = 2V<sub>1</sub>/(V<sub>1</sub>/2) = 4 ⇒ T<sub>3</sub> = 4T<sub>1</sub>.'}]},
+{n:27,t:'Lấy m = 0,01 kg hơi nước ở t<sub>1</sub> = 100 °C cho ngưng tụ trong bình nhiệt lượng kế chứa m<sub>b</sub> = 0,2 kg nước ở t<sub>2</sub> = 9,5 °C. Cho nhiệt dung riêng của nước là C = 4180 J/kg.K; nhiệt hóa hơi của nước là L = 2,3.10<sup>6</sup> J/kg.',s:[
+ {t:'Nhiệt lượng tỏa ra khi ngưng tụ m = 0,01 kg hơi nước ở 100 °C thành nước ở 100 °C là: Q<sub>1</sub> = 2,3.10<sup>5</sup> J.',a:'F',w:'Q<sub>1</sub> = Lm = 2,3.10<sup>6</sup> × 0,01 = 2,3.10<sup>4</sup> J.'},
+ {t:'Khi ngưng tụ hơi nước thì hơi nước thu nhiệt lượng Q = Lm.',a:'F',w:'Khi ngưng tụ, hơi nước tỏa nhiệt lượng Q = Lm, không phải thu nhiệt.'},
+ {t:'Nhiệt độ cuối cùng đo được là t ≈ 40 °C.',a:'T',w:'Lm + mC(100 − t) = m<sub>b</sub>C(t − 9,5) ⇒ 23 000 + 41,8(100 − t) = 836(t − 9,5) ⇒ t ≈ 40 °C.'},
+ {t:'Nhiệt hóa hơi riêng của một chất là nhiệt lượng cần để 1 kg chất đó chuyển hoàn toàn từ thể lỏng sang thể khí ở nhiệt độ sôi.',a:'T',w:'Đây đúng là định nghĩa nhiệt hóa hơi riêng.'}]},
+{n:28,t:'Một khối khí lí tưởng có thể tích 10 lít, nhiệt độ 27 °C, áp suất 1 atm biến đổi theo hai quá trình: Quá trình (1) là quá trình đẳng tích, áp suất tăng gấp 2, quá trình (2) là quá trình đẳng áp, thể tích sau cùng là 15 lít.',fig:'pT28',s:[
+ {t:'Nhiệt độ sau cùng của khối khí là 900 °C.',a:'F',w:'T<sub>1</sub> = 300 K; đẳng tích: T<sub>2</sub> = 2T<sub>1</sub> = 600 K; đẳng áp: T<sub>3</sub> = 600 × 15/10 = 900 K = 627 °C.'},
+ {t:'Đồ thị biểu diễn các quá trình trên trong hệ toạ độ (OpT) được vẽ như hình dưới đây.',a:'T',w:'Đoạn (1) → (2) có đường kéo dài đi qua gốc O (đẳng tích), đoạn (2) → (3) nằm ngang (đẳng áp). Các điểm (300 K; 1 atm), (600 K; 2 atm), (900 K; 2 atm) đều khớp.'},
+ {t:'Trong quá trình đẳng tích: áp suất tỷ lệ thuận với nhiệt độ tuyệt đối.',a:'T',w:'Định luật Charles (đẳng tích): p/T = hằng số.'},
+ {t:'Các thông số ở trạng thái (2): p<sub>2</sub> = 2 atm, V<sub>2</sub> = 10 lít, T<sub>2</sub> = 600 K.',a:'T',w:'Sau quá trình đẳng tích, thể tích vẫn 10 lít, p tăng gấp 2 nên T tăng gấp 2.'}]}
+];
+
+/* ---------- Phần III: trả lời ngắn (k = đáp án, alt = đáp án chấp nhận thêm) ---------- */
+var P3=[
+{n:29,t:'Thể tích của một lượng khí xác định tăng thêm 10% khi nhiệt độ của khí tăng tới 47 °C. Nhiệt độ ban đầu của lượng khí là bao nhiêu kenvin? Biết quá trình trên là đẳng áp. (Kết quả lấy phần nguyên)',p:[{k:'290'}],w:'V<sub>1</sub>/T<sub>1</sub> = 1,1V<sub>1</sub>/320 ⇒ T<sub>1</sub> = 320/1,1 ≈ 290,9 K, lấy phần nguyên: 290.'},
+{n:30,t:'Một bình chứa 0,5 kg nước ở nhiệt độ 3 °C. Bình được đun nóng và nội năng của nước trong bình tăng lên thêm 21 kJ. Nhiệt dung riêng của nước là 4 180 J/kg.K. Nhiệt độ của nước sau khi đun là bao nhiêu độ C? (Kết quả làm tròn đến 1 chữ số sau dấu phẩy)',p:[{k:'13,0'}],w:'ΔT = ΔU/(mc) = 21 000/(0,5 × 4180) ≈ 10,05 K ⇒ t ≈ 3 + 10,05 ≈ 13,0 °C.'},
+{n:31,t:'Trong xilanh của một động cơ có chứa một lượng khí ở nhiệt độ 47 °C và áp suất 0,7 atm. Sau khi bị nén thể tích của khí giảm đi 5 lần và áp suất tăng lên tới 8 atm. Nhiệt độ của khí ở cuối quá trình nén là bao nhiêu °C? (Kết quả lấy phần nguyên)',p:[{k:'458'}],w:'T<sub>2</sub> = T<sub>1</sub>·(p<sub>2</sub>V<sub>2</sub>)/(p<sub>1</sub>V<sub>1</sub>) = 320 × (8 × 1/5)/0,7 ≈ 731,4 K ⇒ 458,4 °C, lấy phần nguyên: 458.'},
+{n:32,t:'Khi truyền nhiệt lượng 3 000 J cho một khối khí trong một xilanh hình trụ thì khối khí dãn nở đẩy pit-tông làm thể tích khí tăng thêm 0,005 m<sup>3</sup>. Giả sử áp suất khối khí trong bình không đổi và bằng 2,4.10<sup>5</sup> Pa. Độ biến thiên nội năng của khối khí là bao nhiêu Jun? (Kết quả lấy phần nguyên)',p:[{k:'1800'}],w:'Công khí thực hiện: pΔV = 2,4.10<sup>5</sup> × 0,005 = 1200 J. ΔU = Q − A = 3000 − 1200 = 1800 J.'},
+{n:33,t:'Một máy làm mát có thể ngưng tụ 10 kg hơi nước ở 100 °C thành nước ở 100 °C trong thời gian 2 giờ. Nếu sử dụng máy làm mát này, khối lượng nước ở 0 °C có thể đóng thành băng ở 0 °C trong 2 giờ là bao nhiêu? Biết rằng nhiệt nóng chảy của nước đá là λ = 3,34.10<sup>5</sup> J/kg và nhiệt hóa hơi của nước là L = 2,26.10<sup>6</sup> J/kg. (Kết quả làm tròn đến chữ số hàng đơn vị)',p:[{k:'68'}],w:'Nhiệt lượng máy lấy đi khi ngưng tụ: 10 × 2,26.10<sup>6</sup> = 2,26.10<sup>7</sup> J. Khối lượng nước đóng băng: m = 2,26.10<sup>7</sup>/3,34.10<sup>5</sup> ≈ 67,7 ⇒ 68 kg.'},
+{n:34,t:'Một áp kế gồm một bình cầu thủy tinh có thể tích 270 cm<sup>3</sup> gắn với ống nhỏ AB nằm ngang có tiết diện 0,1 cm<sup>2</sup>, trong ống có một giọt thủy ngân. Ở 0 °C giọt thủy ngân cách bình cầu 30 cm. Hỏi khi nung bình đến nhiệt độ 10 °C thì giọt thủy ngân di chuyển một khoảng bao nhiêu cm? Coi dung tích của bình không đổi, ống AB đủ dài để giọt thủy ngân không chảy ra ngoài. (Kết quả làm tròn đến chữ số hàng đơn vị)',p:[{k:'100'}],w:'Áp suất không đổi. V<sub>1</sub> = 270 + 0,1 × 30 = 273 cm<sup>3</sup> ở T<sub>1</sub> = 273 K. V<sub>2</sub> = V<sub>1</sub>·T<sub>2</sub>/T<sub>1</sub> = 283 cm<sup>3</sup> ⇒ ΔV = 10 cm<sup>3</sup>. Độ dịch chuyển: Δl = ΔV/S = 10/0,1 = 100 cm.'},
+{n:35,t:'Một lượng khí nhận một nhiệt lượng 35 kJ do được đun nóng, khí giãn ra và thực hiện một công 20 kJ. Nội năng của khối khí đã biến thiên một lượng bao nhiêu kJ? (Kết quả làm tròn đến chữ số hàng đơn vị)',p:[{k:'15'}],w:'ΔU = Q + A = 35 − 20 = 15 kJ.'},
+{n:36,t:'Nhiệt độ nước sôi trong nồi áp suất cao có thể đạt tới 393,15 K. Nhiệt độ này tương đương bao nhiêu độ Fahrenheit? (Kết quả làm tròn đến chữ số hàng đơn vị)',p:[{k:'248'}],w:'393,15 K = 120 °C. t(°F) = 120 × 1,8 + 32 = 248 °F.'},
+{n:37,t:'Trong một động cơ đốt trong, khối khí có nhiệt độ ban đầu là 38 °C được nén để thể tích giảm còn <sup>1</sup>⁄<sub>15</sub> thể tích ban đầu và áp suất tăng lên đến 42 lần áp suất ban đầu. Nhiệt độ khối khí sau khi nén sẽ bằng bao nhiêu °C (Kết quả làm tròn đến phần nguyên)',p:[{k:'598',alt:['597']}],w:'T<sub>1</sub> = 311 K. p<sub>1</sub>V<sub>1</sub>/T<sub>1</sub> = p<sub>2</sub>V<sub>2</sub>/T<sub>2</sub> ⇒ T<sub>2</sub> = 311 × 42/15 ≈ 870,8 K ⇒ t<sub>2</sub> ≈ 597,8 °C, làm tròn: 598. (Đề này chấp nhận cả 597 nếu bạn lấy phần nguyên.)'},
+{n:38,t:'Một bình đựng khí có thể tích 6.10<sup>−3</sup> m<sup>3</sup> đựng khí áp suất 2,41.10<sup>6</sup> Pa. Người ta dùng khí trong bình để thổi các quả bóng bay sao cho bóng có thể tích 3,3.10<sup>−3</sup> m<sup>3</sup> và khí trong bóng có áp suất 10<sup>5</sup> Pa. Nếu coi nhiệt độ của khí không đổi thì số lượng bóng thổi được là bao nhiêu?',p:[{k:'42'}],w:'Khí trong bình còn lại ở áp suất 10<sup>5</sup> Pa. Quy mọi khí về 10<sup>5</sup> Pa: V = 2,41.10<sup>6</sup> × 6.10<sup>−3</sup>/10<sup>5</sup> = 0,1446 m<sup>3</sup> = 144,6 lít. Trừ phần khí còn trong bình (6 lít): 138,6 lít. Số bóng: 138,6/3,3 = 42.'},
+{n:39,t:'Một lượng khí đựng trong xylanh được coi là khí lí tưởng có pittong chuyển động được. Các thông số trạng thái của lượng khí này là: 2 atm; 15 lít; 300 K. Khi pittong nén khí, áp suất cả khối khí tăng lên tới 3,5 atm, thể tích giảm còn 12 lít.',p:[{l:'a)',t:'Nhiệt độ của khí trước khi nén là bao nhiêu độ Celsius?',k:'27'},{l:'b)',t:'Xác định nhiệt độ của khí khi kết thúc quá trình nén (tính theo độ Celsius).',k:'147',alt:['420']}],w:'a) T<sub>1</sub> = 300 K = 27 °C. b) p<sub>1</sub>V<sub>1</sub>/T<sub>1</sub> = p<sub>2</sub>V<sub>2</sub>/T<sub>2</sub> ⇒ T<sub>2</sub> = 300 × (3,5 × 12)/(2 × 15) = 420 K = 147 °C (đề này cũng chấp nhận 420 nếu bạn trả lời theo K).'}
+];
+
+var VERS=[
+ {code:201,seed:2011},
+ {code:202,seed:2022},
+ {code:203,seed:2033},
+ {code:204,seed:2044}
+];
+
+/* ---------- Tiện ích ---------- */
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,seed){var r=rng(seed),a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function mk(h){var t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild}
+function fmt(n){return n.toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function clock(s){var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x}
+function num(s){s=String(s).replace(/\s/g,'').replace(',','.');return /^-?\d+(\.\d+)?$/.test(s)?parseFloat(s):NaN}
+function okSA(u,part){var x=num(u);if(isNaN(x))return false;return [part.k].concat(part.alt||[]).some(function(k){return Math.abs(x-num(k))<1e-9})}
+function nParts(q){return q.p.length}
+
+VERS.forEach(function(v){
+  v.p1=shuffle(P1,v.seed);
+  v.p2o=shuffle(P2,v.seed+7);
+  v.p3o=shuffle(P3,v.seed+13);
+});
+
+/* ---------- Hình minh hoạ (vẽ lại theo đề gốc) ---------- */
+function T_(x,y,s,o){o=o||{};return '<text x="'+x+'" y="'+y+'" fill="currentColor" stroke="none" font-size="'+(o.size||13)+'"'+(o.anchor?' text-anchor="'+o.anchor+'"':'')+(o.it?' font-style="italic"':'')+'>'+s+'</text>'}
+function svg(i,id,vb,w,label,inner){
+  var mid=id+i;
+  return '<svg viewBox="'+vb+'" width="'+w+'" role="img" aria-label="'+label+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" font-family="Source Sans 3, sans-serif">'+
+  '<defs><marker id="'+mid+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>'+
+  inner.replace(/#MK/g,'#'+mid)+'</svg>';
+}
+function figPT7(i){
+  return '<figure class="fig">'+svg(i,'a7','0 0 230 170',260,'Đồ thị áp suất p theo nhiệt độ T(K): hai đường thẳng đẳng tích kéo dài qua gốc O, đường V2 ở trên dốc hơn đường V1 ở dưới',
+  '<path d="M32 142V14" marker-end="url(#MK)"/><path d="M32 142H212" marker-end="url(#MK)"/>'+
+  '<path d="M32 142L56 112" stroke-dasharray="4 3"/><path d="M32 142L58 128" stroke-dasharray="4 3"/>'+
+  '<path d="M56 112L128 22"/><path d="M58 128L172 66"/>'+
+  T_(134,22,'V<sub>2</sub>'.replace(/<\/?sub>/g,''),{size:14,it:true})+T_(178,66,'V',{size:14,it:true})+
+  '<text x="190" y="162" fill="currentColor" stroke="none" font-size="14">T (K)</text>'+
+  T_(22,16,'p',{size:14,it:true})+T_(18,158,'O',{size:14}))+
+  '<figcaption>Hình 7.1</figcaption></figure>'.replace('</svg>','</svg>');
+}
+function figPT7fix(i){
+  /* chỉ số dưới trong SVG dùng tspan */
+  return figPT7(i).replace('>V</text>','>V<tspan dy="4" font-size="10">1</tspan></text>').replace('>V2</text>','>V<tspan dy="4" font-size="10">2</tspan></text>');
+}
+function figIce(i){
+  var paths=['M14 70H52L84 16','M14 70L32 28H92','M14 28H62L90 62','M14 70L36 32H70L92 36'], inner='';
+  paths.forEach(function(p,k){
+    inner+='<g transform="translate('+(k*112)+' 0)">'+
+    '<path d="M14 74V8" stroke-width="1.2" marker-end="url(#MK)"/><path d="M10 70H100" stroke-width="1.2" marker-end="url(#MK)"/>'+
+    '<path d="'+p+'" stroke-width="2.6"/>'+
+    '<text x="20" y="12" fill="currentColor" stroke="none" font-size="11">t (°C)</text>'+
+    '<text x="102" y="86" fill="currentColor" stroke="none" font-size="11" text-anchor="end">t (s)</text>'+
+    '<text x="6" y="84" fill="currentColor" stroke="none" font-size="11">O</text>'+
+    '<text x="56" y="104" fill="currentColor" stroke="none" font-size="13" text-anchor="middle">('+(k+1)+')</text></g>';
+  });
+  return '<figure class="fig"><div class="scroll">'+svg(i,'ic','0 0 448 110',448,'Bốn đồ thị nhiệt độ theo thời gian, đánh số từ 1 đến 4. Đồ thị 1: đoạn nằm ngang trên trục thời gian rồi đi lên. Đồ thị 2: đi lên rồi nằm ngang. Đồ thị 3: nằm ngang rồi đi xuống. Đồ thị 4: đi lên, nằm ngang, hơi đi xuống.',inner)+'</div></figure>';
+}
+function figPhase(i){
+  var icons=[
+   '<rect x="32" y="34" width="46" height="46" rx="6"/><path d="M40 46H52M40 54H46"/><path d="M58 72L70 60" stroke-dasharray="2 4"/>',
+   '<path d="M36 28L41 84H71L76 28Z"/><circle cx="49" cy="46" r="3"/><circle cx="62" cy="60" r="3"/><circle cx="52" cy="72" r="3"/><circle cx="64" cy="40" r="2.4"/>',
+   '<path d="M28 84V64C28 52 38 46 52 46C66 46 76 52 76 64V84Z"/><path d="M76 60L92 48"/><circle cx="52" cy="41" r="3"/><path d="M26 58C12 58 12 78 28 78"/><path d="M96 40C90 34 100 30 94 24M104 44C98 38 108 34 102 28"/>',
+   '<ellipse cx="55" cy="84" rx="38" ry="9"/><rect x="40" y="52" width="30" height="20" rx="4"/><path d="M48 73V78M62 73V78"/>'
+  ], names=['A','B','C','D'], inner='';
+  icons.forEach(function(ic,k){inner+='<g transform="translate('+(k*112)+' 0)">'+ic+'<text x="55" y="114" fill="currentColor" stroke="none" font-size="14" font-weight="600" text-anchor="middle">'+names[k]+'</text></g>'});
+  return '<figure class="fig"><div class="scroll">'+svg(i,'ph','0 0 448 122',448,'Bốn hình minh hoạ: A cục nước đá, B giọt nước đọng trên cốc, C ấm nước đang sôi có hơi bay lên, D vũng nước do đá tan',inner)+'</div><figcaption>Các hình minh hoạ theo thứ tự A, B, C, D (đông đặc, ngưng tụ, hoá hơi, nóng chảy).</figcaption></figure>';
+}
+function figPV(i){
+  var d='',k,V;
+  for(V=0.75,k=0;V<=4.55;V+=0.1,k++){d+=(k?'L':'M')+(40+40*V).toFixed(1)+' '+(170-110/V).toFixed(1)}
+  var seg='';for(V=2,k=0;V>=0.999;V-=0.05,k++){seg+=(k?'L':'M')+(40+40*V).toFixed(1)+' '+(170-110/V).toFixed(1)}
+  return '<figure class="fig">'+svg(i,'pv','0 0 250 196',280,'Đồ thị p theo V: cung hypebol đi qua điểm 1 và điểm 2, từ điểm 2 đoạn nằm ngang sang điểm 3 ở thể tích V3',
+  '<path d="M40 170V12" marker-end="url(#MK)"/><path d="M40 170H236" marker-end="url(#MK)"/>'+
+  '<path d="'+d+'" stroke-width="1.1" opacity=".55"/>'+
+  '<path d="'+seg+'" stroke-width="2.6" marker-end="url(#MK)"/><path d="M80 60H196" stroke-width="2.6" marker-end="url(#MK)"/>'+
+  '<path d="M40 115H120V170M200 60V170M40 60H80" stroke-width="1.2" stroke-dasharray="3 4"/>'+
+  '<circle cx="120" cy="115" r="3" fill="currentColor"/><circle cx="80" cy="60" r="3" fill="currentColor"/><circle cx="200" cy="60" r="3" fill="currentColor"/>'+
+  T_(127,111,'(1)')+T_(62,52,'(2)')+T_(204,52,'(3)')+
+  '<text x="34" y="119" fill="currentColor" stroke="none" font-size="13" text-anchor="end">p<tspan dy="4" font-size="10">1</tspan></text>'+
+  '<text x="34" y="64" fill="currentColor" stroke="none" font-size="13" text-anchor="end">p<tspan dy="4" font-size="10">2</tspan></text>'+
+  '<text x="120" y="188" fill="currentColor" stroke="none" font-size="13" text-anchor="middle">V<tspan dy="4" font-size="10">1</tspan></text>'+
+  '<text x="200" y="188" fill="currentColor" stroke="none" font-size="13" text-anchor="middle">V<tspan dy="4" font-size="10">3</tspan></text>'+
+  T_(30,14,'p',{it:true,anchor:'end'})+T_(242,188,'V',{it:true,anchor:'end'})+T_(28,186,'O',{anchor:'end'}))+'</figure>';
+}
+function figPT28(i){
+  return '<figure class="fig">'+svg(i,'pt','0 0 280 200',300,'Đồ thị p theo T: đoạn 1 đến 2 đi lên có đường kéo dài qua gốc O, đoạn 2 đến 3 nằm ngang; các mốc T là 300, 600, 900 K và p là 1 và 2 atm',
+  '<path d="M40 170V10" marker-end="url(#MK)"/><path d="M40 170H256" marker-end="url(#MK)"/>'+
+  '<path d="M40 170L100 115" stroke-dasharray="5 4" stroke-width="2"/>'+
+  '<path d="M100 115L160 60" stroke-width="2.6" marker-end="url(#MK)"/><path d="M160 60H220" stroke-width="2.6" marker-end="url(#MK)"/>'+
+  '<path d="M40 115H100V170M40 60H160V170M220 60V170" stroke-width="1.2" stroke-dasharray="3 4"/>'+
+  '<circle cx="100" cy="115" r="3" fill="currentColor"/><circle cx="160" cy="60" r="3" fill="currentColor"/><circle cx="220" cy="60" r="3" fill="currentColor"/>'+
+  T_(86,108,'(1)')+T_(150,52,'(2)')+T_(212,52,'(3)')+
+  T_(32,119,'1',{anchor:'end'})+T_(32,64,'2',{anchor:'end'})+
+  T_(100,186,'300',{anchor:'middle'})+T_(160,186,'600',{anchor:'middle'})+T_(220,186,'900',{anchor:'middle'})+
+  T_(46,10,'p (atm)',{})+T_(274,186,'T (K)',{anchor:'end'})+T_(28,186,'O',{anchor:'end',size:14}))+'</figure>';
+}
+function figure(k,i){
+  if(k==='pT7')return figPT7fix(i);
+  if(k==='ice')return figIce(i);
+  if(k==='phase')return figPhase(i);
+  if(k==='pV')return figPV(i);
+  if(k==='pT28')return figPT28(i);
+  return '';
+}
+
+/* ---------- Trạng thái và dựng giao diện ---------- */
+var S={}, DOM={}, cur=0;
+function fresh(i){S[i]={a1:{},a2:{},a3:{},done:false,sec:0,res:null}}
+VERS.forEach(function(v,i){fresh(i)});
+var TOTAL3=P3.reduce(function(a,q){return a+nParts(q)},0);
+
+function saRow(i,q,pi,part){
+  var id='v'+i+'s'+q.n+'-'+pi;
+  return '<div class="sa-row" data-p="'+pi+'">'+(part.l?'<div class="sa-q"><b>'+part.l+'</b> '+part.t+'</div>':'')+
+  '<div class="boxes" role="group" aria-label="'+(part.l?'Ý '+part.l+' ':'')+'4 ô điền đáp án">'+
+  [0,1,2,3].map(function(b){return '<input class="sq" type="text" inputmode="decimal" maxlength="1" autocomplete="off" placeholder=" " id="'+id+'-'+b+'" data-b="'+b+'" aria-label="Ô '+(b+1)+'">'}).join('')+
+  '</div><div class="why" hidden></div></div>';
+}
+
+function buildPaper(i){
+  var v=VERS[i], html='<div class="sheet" id="sheet'+i+'">';
+  html+='<h2 class="sec">Phần I. Trắc nghiệm nhiều lựa chọn<small>Mỗi câu chỉ có một đáp án đúng. Chọn một đáp án cho mỗi câu.</small></h2>';
+  v.p1.forEach(function(q,k){
+    html+='<article class="q" id="v'+i+'m'+q.n+'" data-kind="m" data-n="'+q.n+'"><div class="q-head"><span class="q-num">Câu '+(k+1)+'</span><span class="flag" hidden></span></div>'+
+    '<div class="q-text">'+q.t+'</div>'+(q.fig?figure(q.fig,i):'')+'<div class="opts" role="radiogroup" aria-label="Câu '+(k+1)+'">'+
+    q.o.map(function(o,j){return '<label class="opt"><input type="radio" name="v'+i+'m'+q.n+'" value="'+j+'"><span class="ltr">'+L[j]+'</span><span class="otx">'+o+'</span></label>'}).join('')+'</div>'+(q.w?'<div class="why mwhy" hidden></div>':'')+'</article>';
+  });
+  html+='<h2 class="sec">Phần II. Trắc nghiệm đúng sai<small>Trong mỗi ý a), b), c), d) của mỗi câu, chọn Đúng hoặc Sai.</small></h2>';
+  v.p2o.forEach(function(q,k){
+    html+='<article class="q" id="v'+i+'t'+q.n+'" data-kind="t" data-n="'+q.n+'"><div class="q-head"><span class="q-num">Câu '+(k+1)+'</span><span class="flag" hidden></span></div>'+
+    '<div class="q-text">'+q.t+'</div>'+(q.fig?figure(q.fig,i):'')+'<div class="tfs">'+
+    q.s.map(function(s,j){var nm='v'+i+'t'+q.n+'-'+j;return '<div class="tf-row" data-j="'+j+'"><div class="tf-q"><b>'+'abcd'[j]+')</b> '+s.t+'</div><div class="seg" role="radiogroup" aria-label="Ý '+'abcd'[j]+'"><label><input type="radio" name="'+nm+'" value="T">Đúng</label><label><input type="radio" name="'+nm+'" value="F">Sai</label></div><div class="why" hidden></div></div>'}).join('')+'</div></article>';
+  });
+  html+='<h2 class="sec">Phần III. Trả lời ngắn<small>Điền đáp án vào 4 ô, mỗi ô một ký tự: chữ số, dấu phẩy (,) hoặc dấu trừ (−). Điền từ ô đầu tiên bên trái.</small></h2>';
+  v.p3o.forEach(function(q,k){
+    html+='<article class="q" id="v'+i+'s'+q.n+'" data-kind="s" data-n="'+q.n+'"><div class="q-head"><span class="q-num">Câu '+(k+1)+'</span><span class="flag" hidden></span></div>'+
+    '<div class="q-text">'+q.t+'</div>'+q.p.map(function(pt,pi){return saRow(i,q,pi,pt)}).join('')+'</article>';
+  });
+  html+='</div>';
+  var wrap=mk('<div class="paper" id="paper'+i+'" hidden><div class="result" hidden></div>'+html+'</div>');
+
+  wrap.addEventListener('change',function(e){
+    var inp=e.target; if(!inp||inp.type!=='radio'||S[i].done)return;
+    var art=inp.closest('.q'), n=+art.getAttribute('data-n');
+    if(art.getAttribute('data-kind')==='m'){S[i].a1[n]=+inp.value}
+    else{var j=+inp.closest('.tf-row').getAttribute('data-j');(S[i].a2[n]=S[i].a2[n]||{})[j]=inp.value}
+    refresh(i);
+  });
+  function isSq(el){return el&&el.classList&&el.classList.contains('sq')}
+  function save(el){
+    var row=el.closest('.sa-row'), art=el.closest('.q'), n=+art.getAttribute('data-n'), p=+row.getAttribute('data-p');
+    (S[i].a3[n]=S[i].a3[n]||{})[p]=$$('.sq',row).map(function(x){return x.value}).join('');
+    refresh(i);
+  }
+  function clean(s){return s.replace(/\./g,',').replace(/[^0-9,\-]/g,'')}
+  wrap.addEventListener('input',function(e){
+    var el=e.target; if(!isSq(el)||S[i].done)return;
+    el.value=clean(el.value).slice(-1);
+    var b=+el.getAttribute('data-b');
+    if(el.value&&b<3)el.parentNode.children[b+1].focus();
+    save(el);
+  });
+  wrap.addEventListener('keydown',function(e){
+    var el=e.target; if(!isSq(el))return;
+    var b=+el.getAttribute('data-b'), sib=el.parentNode.children;
+    if(e.key==='Backspace'&&!el.value&&b>0&&!S[i].done){e.preventDefault();sib[b-1].value='';sib[b-1].focus();save(el)}
+    else if(e.key==='ArrowLeft'&&b>0){e.preventDefault();sib[b-1].focus()}
+    else if(e.key==='ArrowRight'&&b<3){e.preventDefault();sib[b+1].focus()}
+  });
+  wrap.addEventListener('paste',function(e){
+    var el=e.target; if(!isSq(el)||S[i].done)return;
+    e.preventDefault();
+    var txt=clean(((e.clipboardData||window.clipboardData).getData('text')||'')), sib=el.parentNode.children, b=+el.getAttribute('data-b');
+    for(var k=0;k<txt.length&&b+k<4;k++)sib[b+k].value=txt[k];
+    sib[Math.min(3,b+txt.length)].focus(); save(el);
+  });
+  return wrap;
+}
+
+function buildPanel(i){
+  var v=VERS[i];
+  function grid(arr,kind){return '<div class="grid">'+arr.map(function(q,k){return '<button type="button" class="cell" data-t="v'+i+kind+q.n+'" aria-label="Đến câu '+(k+1)+'">'+(k+1)+'</button>'}).join('')+'</div>'}
+  return mk('<div class="pal" data-v="'+i+'"><div class="palhead">Phần I</div>'+grid(v.p1,'m')+'<div class="palhead" style="margin-top:12px">Phần II</div>'+grid(v.p2o,'t')+'<div class="palhead" style="margin-top:12px">Phần III</div>'+grid(v.p3o,'s')+'</div>');
+}
+
+function stats(i){
+  var v=VERS[i], s=S[i], done=0, cells=[];
+  v.p1.forEach(function(q){var a=s.a1[q.n]!==undefined;if(a)done++;cells.push(['m',q.n,a?'done':''])});
+  v.p2o.forEach(function(q){var c=s.a2[q.n]?Object.keys(s.a2[q.n]).length:0;if(c===4)done++;cells.push(['t',q.n,c===4?'done':(c>0?'part':'')])});
+  v.p3o.forEach(function(q){
+    var a=s.a3[q.n]||{}, f=0; q.p.forEach(function(_,pi){if(a[pi])f++});
+    if(f===q.p.length)done++; cells.push(['s',q.n,f===q.p.length?'done':(f>0?'part':'')]);
+  });
+  return {done:done,total:v.p1.length+v.p2o.length+v.p3o.length,cells:cells};
+}
+
+function refresh(i){
+  var st=stats(i), s=S[i];
+  if(i===cur){
+    $('#doneTxt').textContent=st.done+'/'+st.total+' câu đã làm';
+    $('#meterBar').style.width=(st.done/st.total*100)+'%';
+  }
+  if(!s.done){
+    st.cells.forEach(function(c){
+      var b=$('[data-t="v'+i+c[0]+c[1]+'"]',DOM[i].pal);
+      b.className='cell '+c[2];
+    });
+  }
+  updateTab(i,st);
+}
+function updateTab(i,st){
+  var t=$('#tab'+i); if(!t)return; st=st||stats(i);
+  var s=S[i];
+  $('.st',t).textContent=s.done?fmt(s.res.s10)+' điểm':(st.done?st.done+'/'+st.total:'');
+}
+
+function grade(i){
+  var v=VERS[i], s=S[i], mOK=0, tOK=0, tPts=0, sOK=0;
+  v.p1.forEach(function(q){
+    var art=$('#v'+i+'m'+q.n), pick=s.a1[q.n], ok=pick===q.a;
+    if(ok)mOK++;
+    var cell=$('[data-t="v'+i+'m'+q.n+'"]',DOM[i].pal);
+    cell.className='cell '+(pick===undefined?'skip':(ok?'ok':'bad'));
+    art.classList.add(ok?'ok-q':'bad-q');
+    var f=$('.flag',art); f.hidden=false; f.className='flag '+(ok?'ok':'bad'); f.textContent=pick===undefined?'Chưa làm':(ok?'Đúng':'Sai');
+    $$('.opt',art).forEach(function(o,j){
+      $('input',o).disabled=true;
+      if(j===q.a){o.classList.add('key');o.querySelector('.otx').insertAdjacentHTML('beforeend','<span class="tag">Đáp án đúng</span>')}
+      else if(j===pick){o.classList.add('miss');o.querySelector('.otx').insertAdjacentHTML('beforeend','<span class="tag">Bạn chọn</span>')}
+    });
+    var w=$('.mwhy',art); if(w){w.hidden=false;w.innerHTML='<b>Lời giải.</b> '+q.w}
+  });
+  v.p2o.forEach(function(q){
+    var art=$('#v'+i+'t'+q.n), ans=s.a2[q.n]||{}, c=0;
+    $$('.tf-row',art).forEach(function(r,j){
+      var ok=ans[j]===q.s[j].a; if(ok)c++;
+      r.classList.add(ok?'ok':'bad');
+      $$('input',r).forEach(function(x){x.disabled=true});
+      var w=$('.why',r); w.hidden=false;
+      w.innerHTML='<b>'+(ans[j]===undefined?'Chưa chọn. ':(ok?'Đúng. ':'Chưa đúng. '))+'Đáp án: '+(q.s[j].a==='T'?'Đúng':'Sai')+'.</b> '+q.s[j].w;
+    });
+    tOK+=c; tPts+=TF_PTS[c];
+    var cell=$('[data-t="v'+i+'t'+q.n+'"]',DOM[i].pal);
+    cell.className='cell '+(c===4?'ok':(Object.keys(ans).length===0?'skip':'bad'));
+    art.classList.add(c===4?'ok-q':'bad-q');
+    var f=$('.flag',art); f.hidden=false; f.className='flag '+(c===4?'ok':'bad'); f.textContent=c+'/4 ý đúng';
+  });
+  v.p3o.forEach(function(q){
+    var art=$('#v'+i+'s'+q.n), ans=s.a3[q.n]||{}, c=0, empty=true;
+    $$('.sa-row',art).forEach(function(r,pi){
+      var part=q.p[pi], u=ans[pi]||'', ok=okSA(u,part);
+      if(u)empty=false; if(ok){c++;sOK++}
+      r.classList.add(ok?'ok':'bad');
+      $$('.sq',r).forEach(function(x){x.disabled=true;x.classList.add(ok?'ok':'bad')});
+      var w=$('.why',r); w.hidden=false;
+      var keyTxt=part.k+(part.alt&&part.alt.length?' (hoặc '+part.alt.join(', ')+')':'');
+      w.innerHTML='<b>'+(u?(ok?'Đúng. ':'Chưa đúng. '):'Chưa điền. ')+'Đáp án: '+keyTxt+'.</b>'+(u&&!ok?' Bạn điền: '+u+'.':'');
+    });
+    var wl=document.createElement('div'); wl.className='why mwhy'; wl.innerHTML='<b>Lời giải.</b> '+q.w; art.appendChild(wl);
+    var all=c===q.p.length;
+    var cell=$('[data-t="v'+i+'s'+q.n+'"]',DOM[i].pal);
+    cell.className='cell '+(all?'ok':(empty?'skip':'bad'));
+    art.classList.add(all?'ok-q':'bad-q');
+    var f=$('.flag',art); f.hidden=false; f.className='flag '+(all?'ok':'bad'); f.textContent=all?'Đúng':(empty?'Chưa làm':(q.p.length>1?c+'/'+q.p.length+' ý đúng':'Sai'));
+  });
+  var raw=mOK*MCQ_PT+tPts+sOK*SA_PT, max=v.p1.length*MCQ_PT+v.p2o.length*1+TOTAL3*SA_PT;
+  s.res={mOK:mOK,tOK:tOK,sOK:sOK,raw:raw,max:max,s10:raw/max*10};
+  s.done=true;
+  $('#sheet'+i).classList.add('locked');
+  showResult(i);
+  refresh(i); updateTab(i);
+  syncPanel();
+}
+
+function showResult(i){
+  var v=VERS[i], r=S[i].res, box=$('#paper'+i+' .result');
+  var keyList=v.p1.map(function(q,k){return (k+1)+'-'+L[q.a]}).join('</span><span>');
+  var tfKey=v.p2o.map(function(q,k){return 'Câu '+(k+1)+': '+q.s.map(function(s,j){return 'abcd'[j]+(s.a==='T'?'Đ':'S')}).join(' ')}).join('</span><span>');
+  var saKey=v.p3o.map(function(q,k){return 'Câu '+(k+1)+': '+q.p.map(function(pt){return pt.k}).join(' ; ')}).join('</span><span>');
+  box.innerHTML='<div class="score"><div class="big">'+fmt(r.s10)+'<small> / 10</small></div><div class="break"><span>Phần I: <b>'+r.mOK+'/'+v.p1.length+'</b> câu đúng</span><span>Phần II: <b>'+r.tOK+'/'+(v.p2o.length*4)+'</b> ý đúng</span><span>Phần III: <b>'+r.sOK+'/'+TOTAL3+'</b> đáp án đúng</span><span>Thời gian: <b>'+clock(S[i].sec)+'</b></span></div></div>'+
+  '<div class="res-actions"><button type="button" class="btn" id="btnWrong">Chỉ xem câu sai</button><button type="button" class="btn" id="btnRedo">Làm lại mã đề này</button></div>'+
+  '<details class="key-list"><summary>Bảng đáp án mã đề '+v.code+'</summary><div class="keys"><span>'+keyList+'</span></div><div class="keys"><span>'+tfKey+'</span></div><div class="keys"><span>'+saKey+'</span></div></details>'+
+  '<p class="note">Điểm thô '+fmt(r.raw)+'/'+fmt(r.max)+', quy đổi về thang 10. Phần I tính 0,25 điểm mỗi câu; Phần II tính theo số ý đúng trong câu (1 ý 0,1; 2 ý 0,25; 3 ý 0,5; 4 ý 1 điểm); Phần III tính 0,25 điểm mỗi đáp án.</p>';
+  box.hidden=false;
+  $('#btnWrong',box).addEventListener('click',function(){
+    var p=$('#paper'+i), on=p.classList.toggle('hide-ok');
+    this.textContent=on?'Xem tất cả câu':'Chỉ xem câu sai';
+  });
+  $('#btnRedo',box).addEventListener('click',function(){redo(i)});
+  box.scrollIntoView({block:'start',behavior:'smooth'});
+}
+
+function redo(i){
+  fresh(i);
+  DOM[i].paper.remove(); DOM[i].pal.remove();
+  DOM[i]=null; show(i); updateTab(i);
+  window.scrollTo({top:0});
+}
+
+/* ---------- Thanh bên ---------- */
+function buildPanelShell(){
+  var p=$('#panel');
+  p.innerHTML='<div class="pbar"><span class="clock" id="clock" role="timer" aria-label="Thời gian làm bài">00:00</span><span class="prog-t" id="doneTxt"></span></div>'+
+  '<div class="meter"><i id="meterBar"></i></div>'+
+  '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" id="btnSubmit" style="flex:1">Nộp bài</button><button type="button" class="btn tog" id="btnPal" aria-expanded="false">Danh sách câu</button></div>'+
+  '<div class="confirm" id="confirm" hidden><div id="confirmTxt"></div><div class="row"><button type="button" class="btn primary" id="yes">Nộp bài</button><button type="button" class="btn" id="no">Làm tiếp</button></div></div>'+
+  '<div id="palHost"></div>';
+  $('#btnSubmit').addEventListener('click',function(){
+    if(S[cur].done)return;
+    var st=stats(cur), left=st.total-st.done;
+    $('#confirmTxt').textContent=left>0?'Còn '+left+' câu chưa làm xong. Nộp bài bây giờ?':'Bạn đã làm hết các câu. Nộp bài?';
+    $('#confirm').hidden=false;
+    $('#yes').focus();
+  });
+  $('#yes').addEventListener('click',function(){$('#confirm').hidden=true;grade(cur)});
+  $('#no').addEventListener('click',function(){$('#confirm').hidden=true});
+  $('#btnPal').addEventListener('click',function(){
+    var o=p.classList.toggle('open'); this.setAttribute('aria-expanded',o)
+  });
+  $('#palHost').addEventListener('click',function(e){
+    var b=e.target.closest('.cell'); if(!b)return;
+    var t=document.getElementById(b.getAttribute('data-t'));
+    if(t){t.scrollIntoView({behavior:'smooth',block:'start'});p.classList.remove('open');$('#btnPal').setAttribute('aria-expanded','false')}
+  });
+}
+function syncPanel(){
+  var s=S[cur], b=$('#btnSubmit');
+  b.disabled=s.done; b.textContent=s.done?'Đã nộp bài':'Nộp bài';
+  $('#clock').textContent=clock(s.sec);
+  $('#confirm').hidden=true;
+}
+
+/* ---------- Chuyển mã đề ---------- */
+function show(i){
+  cur=i;
+  if(!DOM[i]){
+    DOM[i]={paper:buildPaper(i),pal:buildPanel(i)};
+    $('#paper').appendChild(DOM[i].paper); $('#palHost').appendChild(DOM[i].pal);
+  }
+  VERS.forEach(function(_,k){
+    if(DOM[k]){DOM[k].paper.hidden=(k!==i);DOM[k].pal.hidden=(k!==i)}
+    $('#tab'+k).setAttribute('aria-selected',k===i);
+  });
+  syncPanel(); refresh(i);
+}
+function buildTabs(){
+  var t=$('#tabs');
+  VERS.forEach(function(v,i){
+    var b=mk('<button type="button" role="tab" class="tab" id="tab'+i+'" aria-selected="false">Mã đề '+v.code+'<span class="st"></span></button>');
+    b.addEventListener('click',function(){show(i);window.scrollTo({top:0})});
+    t.appendChild(b);
+  });
+}
+
+buildTabs(); buildPanelShell(); show(0);
+setInterval(function(){
+  var s=S[cur]; if(s.done||document.hidden)return;
+  s.sec++; $('#clock').textContent=clock(s.sec);
+},1000);
+})();
+</script>
+
+</body></html>
